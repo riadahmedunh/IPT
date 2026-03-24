@@ -1,0 +1,43 @@
+# ============================================================
+# DexArt – Faucet task
+# HDF5 produced by: IPT_3d/env/dexart-release/generate_multiview_demo.py
+#
+# NOTE: DexArt HDF5 has NO proprioceptive state saved (only actions,
+#       rewards, RGB views, and per-step point clouds).  Episodes are
+#       stored directly at the HDF5 root (no enclosing 'data/' group).
+#
+# Usage:
+#   python create_zarr.py \
+#       --config config/dexart_faucet.yaml \
+#       --hdf5   IPT_3d/env/dexart-release/demonstrations_faucet/faucet_*_demos.hdf5 \
+#       --output zarr/dexart_faucet.zarr
+# ============================================================
+
+task:
+  name: dexart_faucet
+  description: "DexArt – turn a faucet handle"
+
+hdf5:
+  # Episodes are at root: episode_0, episode_1, …  (no enclosing group)
+  episode_group: null
+  episode_prefix: episode
+
+  observations:
+    # No robot proprioceptive state is saved in DexArt HDF5 demos.
+    agent_pos: []
+
+    # Point clouds stored per-step: episode_N/point_clouds/step_0 … step_T-1
+    # Each step has a variable number of points (M, 6); resampled to num_points.
+    # shape: null → validation skipped (variable-length per-step datasets).
+    point_clouds:
+      - name: point_cloud
+        type: precomputed_per_step
+        path: point_clouds
+        shape: null       # variable M per step; output will be [num_points, 6]
+
+  action:
+    path: actions         # note: DexArt uses plural 'actions'
+    shape: null           # action dim varies by task version; set once confirmed
+
+output:
+  num_points: 1024

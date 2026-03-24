@@ -1,0 +1,169 @@
+# ============================================================
+# FlowPolicy training config – MetaWorld Peg Insert Side V3
+#
+# Usage:
+#   python train_cfm_flowpolicy.py --config config/metaworld_peg_insert_side_v3.yaml
+# ============================================================
+
+# ---- Paths --------------------------------------------------
+paths:
+  zarr_path: /media/carl_ma/MyPassport/Riad/IPT/zarr/metaworld_peg-insert-side-v3.zarr
+  output_dir: /media/carl_ma/MyPassport/Riad/IPT/outputs/metaworld_peg_insert_side_v3
+
+# ---- Task identity -----------------------------------------
+name: train_vanilla_flow_matching_single_view
+task_name: metaworld_peg-insert-side-v3
+exp_name: peg_insert_side_v3_single_view
+
+# ---- Shape meta --------------------------------------------
+# agent_pos = hand_pos(3) + gripper(1) = 4
+# point_cloud = 1024 pts x 6 channels (xyz + rgb)
+# action = delta-xyz(3) + gripper(1) = 4
+shape_meta:
+  obs:
+    point_cloud:
+      shape: [1024, 6]
+    agent_pos:
+      shape: [4]
+  action:
+    shape: [4]
+
+# ---- Temporal horizon --------------------------------------
+horizon: 16
+n_obs_steps: 2
+n_action_steps: 8
+n_latency_steps: 0
+dataset_obs_steps: 2
+keypoint_visible_rate: 1.0
+obs_as_global_cond: true
+
+# ---- Policy ------------------------------------------------
+policy:
+  use_action_mse: true
+  use_dual_view: false
+  log_dir: null
+  condition_type: film
+  use_down_condition: true
+  use_mid_condition: true
+  use_up_condition: true
+  diffusion_step_embed_dim: 128
+  down_dims: [256, 512, 1024]
+  crop_shape: [84, 84]
+  encoder_output_dim: 64
+  horizon: 16
+  kernel_size: 5
+  n_action_steps: 8
+  n_groups: 8
+  n_obs_steps: 2
+  obs_as_global_cond: true
+  use_pc_color: true
+  pointnet_type: mlp
+  pointcloud_encoder_cfg:
+    in_channels: 6
+    out_channels: 64
+    use_layernorm: true
+  Conditional_ConsistencyFM:
+    eps: 5.0e-3
+    num_segments: 3
+    boundary: 1
+    delta: 7.0e-1
+    alpha: 0.8
+    num_inference_step: 30
+  eta: 0.05
+
+# ---- Env runner (eval during training) --------------------
+env_runner:
+  _target_: flow_policy_3d.env_runner.metaworld_v3_runner.MetaWorldV3Runner
+  task_name: peg-insert-side-v3
+  camera: corner
+  num_points: 1024
+  img_size: 84
+  render_size: 480
+  eval_episodes: 3
+  max_steps: 200
+  n_obs_steps: 2
+  n_action_steps: 8
+  fps: 10
+  device: cuda
+  seed: 42
+
+# ---- Dataset -----------------------------------------------
+dataset:
+  horizon: 16
+  n_obs_steps: 2
+  n_action_steps: 8
+  split_ratio: 0.9
+  demo_fraction: 1.0
+
+# ---- Dataloader --------------------------------------------
+dataloader:
+  batch_size: 32
+  shuffle: true
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: false
+  drop_last: true
+  prefetch_factor: 4
+
+val_dataloader:
+  batch_size: 32
+  shuffle: false
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: false
+  drop_last: false
+  prefetch_factor: 4
+
+# ---- Optimizer ---------------------------------------------
+optimizer:
+  _target_: torch.optim.AdamW
+  lr: 1.0e-4
+  betas: [0.95, 0.999]
+  eps: 1.0e-8
+  weight_decay: 1.0e-6
+
+# ---- Training loop -----------------------------------------
+training:
+  seed: 42
+  device: cuda
+  num_epochs: 400
+  gradient_accumulate_every: 1
+  lr_scheduler: cosine
+  lr_warmup_steps: 500
+  use_ema: true
+  rollout_every: 20
+  checkpoint_every: 5
+  val_every: 1
+  sample_every: 5
+  debug: false
+  max_train_steps: null
+  max_val_steps: null
+  tqdm_interval_sec: 1
+  resume: true
+  use_amp: true
+  compile_model: false
+
+# ---- EMA ---------------------------------------------------
+ema:
+  update_after_step: 0
+  inv_gamma: 1.0
+  power: 0.75
+  min_value: 0.0
+  max_value: 0.9999
+
+# ---- Checkpointing -----------------------------------------
+checkpoint:
+  topk:
+    k: 5
+    mode: max
+    monitor_key: test_mean_score
+  save_ckpt: true
+  save_last_ckpt: true
+  save_last_snapshot: false
+
+# ---- Logging (W&B) -----------------------------------------
+logging:
+  project: flowpolicy_metaworld
+  group: cfm_vanilla_flow_matching
+  name: peg_insert_side_v3
+  mode: disabled            # set to 'online' to enable W&B logging

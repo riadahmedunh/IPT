@@ -1,0 +1,42 @@
+# ============================================================
+# Adroit Hand – Door task
+# HDF5 produced by: IPT_3d/env/adroit/generate_adroit_demos.py
+#
+# Usage:
+#   python create_zarr.py \
+#       --config config/adroit_door.yaml \
+#       --hdf5   IPT_3d/env/adroit/demos/adroit_door/adroit_door_top_100demos.hdf5 \
+#       --output zarr/adroit_door.zarr
+# ============================================================
+
+task:
+  name: adroit_door
+  description: "Adroit Hand – turn door handle and push door open"
+
+hdf5:
+  # Episodes live under  hdf5_root/data/episode_0, episode_1, …
+  episode_group: data
+  episode_prefix: episode
+
+  observations:
+    # ── Robot state only (concatenated → agent_pos in zarr) ─
+    # shape: per-timestep HDF5 dimension (T axis excluded).
+    # Code validates actual dataset shape against this value.
+    # Set shape: null to skip validation for that entry.
+    agent_pos:
+      - path: obs/hand_joints
+        shape: [24]       # 24 DOF ShadowHand joint angles
+
+    # ── Point clouds ────────────────────────────────────────
+    point_clouds:
+      - name: point_cloud
+        type: precomputed           # already (T, N, 6) in HDF5
+        path: obs/top/pointcloud    # camera: top
+        shape: [1024, 6]  # per-timestep shape stored in HDF5
+
+  action:
+    path: action
+    shape: [28]           # door-v0 action dimension
+
+output:
+  num_points: 1024        # output cloud size (resample/pad to this)

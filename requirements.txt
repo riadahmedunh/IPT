@@ -1,0 +1,138 @@
+# ===========================================================================
+# IPT — Interpretable Policy Thinking
+# Requirements (based on the ipt conda environment, Python 3.9+)
+#
+# INSTALL ORDER:
+#   1. PyTorch  →  see the block below (CUDA version–specific)
+#   2. PyTorch3D  →  see the block below (must match PyTorch version)
+#   3. Third-party simulation deps  →  bash install_deps.sh
+#   4. Everything else  →  pip install -r requirements.txt
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# 1. PyTorch  (install BEFORE the rest)
+#    Choose the line that matches your CUDA version and run it separately:
+#
+#    CUDA 12.8:
+#      pip install torch==2.10.0+cu128 torchvision==0.25.0+cu128 \
+#          --index-url https://download.pytorch.org/whl/cu128
+#
+#    CUDA 12.4:
+#      pip install torch==2.10.0+cu124 torchvision==0.25.0+cu124 \
+#          --index-url https://download.pytorch.org/whl/cu124
+#
+#    CUDA 11.8:
+#      pip install torch==2.5.1+cu118 torchvision==0.20.1+cu118 \
+#          --index-url https://download.pytorch.org/whl/cu118
+#
+#    CPU only:
+#      pip install torch==2.5.1 torchvision==0.20.1 \
+#          --index-url https://download.pytorch.org/whl/cpu
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# 2. PyTorch3D  (install AFTER torch, BEFORE the rest)
+#    Must match your installed PyTorch + CUDA version.
+#    For torch 2.x + CUDA 12.x use the prebuilt wheel index:
+#
+#      pip install pytorch3d \
+#          --extra-index-url https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py39_cu128_pyt2100/download.html
+#
+#    Or build from source:
+#      pip install "git+https://github.com/facebookresearch/pytorch3d.git"
+#
+#    The local simplified copy (no build required) is at:
+#      third_party/pytorch3d_simplified/  — already on sys.path via policy scripts
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# 3. Simulation environments  (installed via install_deps.sh, not pip)
+#
+#    The following packages live in third_party/ and are installed via:
+#      bash install_deps.sh
+#
+#      mujoco-py==2.1.2.14   (from third_party/mujoco-py-2.1.2.14/)
+#      gym==0.21.0            (from third_party/gym-0.21.0/)
+#      mj_envs==1.0.0         (from third_party/rrl-dependencies/mj_envs/)
+#      mjrl==1.0.0            (from third_party/rrl-dependencies/mjrl/)
+#
+#    MuJoCo 2.1 binary is also required:
+#      https://github.com/deepmind/mujoco/releases/tag/2.1.0
+#      Place at: ~/.mujoco/mujoco210/
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Core scientific computing
+# ---------------------------------------------------------------------------
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+numba==0.63.1
+pandas==2.3.3
+
+# ---------------------------------------------------------------------------
+# Data handling
+# ---------------------------------------------------------------------------
+zarr==2.18.3
+h5py==3.15.1
+numcodecs==0.13.1
+dill==0.4.0
+cloudpickle==3.1.2
+filelock==3.20.2
+fasteners==0.20
+asciitree==0.3.3
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+omegaconf==2.3.0
+hydra-core==1.3.2
+antlr4-python3-runtime==4.9.3
+PyYAML==6.0.3
+packaging==25.0
+typing_extensions==4.15.0
+
+# ---------------------------------------------------------------------------
+# Computer vision & visualization
+# ---------------------------------------------------------------------------
+opencv-python==4.12.0.88
+matplotlib==3.10.8
+pillow==11.3.0
+open3d==0.19.0
+imageio==2.37.2
+moviepy==2.2.1
+av==15.1.0
+plotly==6.4.0
+
+# ---------------------------------------------------------------------------
+# Deep learning utilities
+# ---------------------------------------------------------------------------
+einops==0.8.1
+accelerate==1.11.0
+diffusers==0.35.2
+transformers==4.40.1
+huggingface-hub==0.35.3
+tensorboard==2.15.2
+wandb==0.25.1
+
+# ---------------------------------------------------------------------------
+# Robot simulation environments
+# ---------------------------------------------------------------------------
+dm-env==1.6
+gymnasium==1.2.3
+metaworld==3.0.0
+robosuite==1.4.1
+# mujoco==3.4.0       # for robosuite / newer envs (not mujoco-py)
+# sapien==2.2.2       # optional: DexArt environments
+
+# ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+termcolor==3.2.0
+tqdm==4.67.1
+rich==14.2.0
+psutil==7.2.2
+networkx==3.4.2
+Cython==3.2.4
+cffi==2.0.0
+ipython==8.37.0

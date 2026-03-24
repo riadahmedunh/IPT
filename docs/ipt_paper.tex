@@ -1,0 +1,2104 @@
+\documentclass[11pt,a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds,
+    calc, decorations.pathreplacing, matrix}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{bm}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% ── Colours ───────────────────────────────────────────────────────────────────
+\definecolor{codeblue}{RGB}{30,100,180}
+\definecolor{codegray}{RGB}{100,100,100}
+\definecolor{codegreen}{RGB}{30,140,60}
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{accent}{RGB}{0,90,170}
+\definecolor{highlight}{RGB}{220,50,50}
+\definecolor{boxbg}{RGB}{240,245,255}
+
+% ── Coloured boxes ────────────────────────────────────────────────────────────
+\newtcolorbox{keyidea}[1][]{
+    colback=boxbg, colframe=accent!60, fonttitle=\bfseries,
+    title={Key Idea}, #1
+}
+\newtcolorbox{intuition}[1][]{
+    colback=green!5, colframe=codegreen!60, fonttitle=\bfseries,
+    title={Intuition}, #1
+}
+
+% ── Code listings ─────────────────────────────────────────────────────────────
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codeblue}\bfseries,
+    commentstyle=\color{codegreen}\itshape,
+    stringstyle=\color{highlight},
+    numbers=none, breaklines=true, breakatwhitespace=true,
+    frame=single, framesep=4pt, rulecolor=\color{gray!30},
+    xleftmargin=8pt, xrightmargin=4pt, aboveskip=8pt, belowskip=4pt,
+    showstringspaces=false, tabsize=2,
+}
+
+% ── Headers ───────────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gray}{IPT — Interpretable Policy Thinking}}
+\fancyhead[R]{\small\textcolor{gray}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Section style ─────────────────────────────────────────────────────────────
+\titleformat{\section}{\Large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent!80!black}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{accent!60!black}}{}{0em}{}
+
+% ── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    citecolor=accent,
+    pdfauthor={IPT Team},
+    pdftitle={IPT: Interpretable Policy Thinking — A Complete Technical Report},
+}
+
+% ── Custom commands ───────────────────────────────────────────────────────────
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\TopK}{TopK}
+\DeclareMathOperator{\ReLU}{ReLU}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% =============================================================================
+% TITLE PAGE
+% =============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries\color{accent} IPT\par}
+    \vspace{0.5em}
+    {\LARGE Interpretable Policy Thinking\par}
+    \vspace{1em}
+    \rule{0.6\textwidth}{1pt}\par
+    \vspace{1.5em}
+    {\large A Complete Technical Report\par}
+    \vspace{0.5em}
+    {\normalsize Understanding How Robot Policies Think Using\\
+    Sparse Autoencoders and Flow Matching\par}
+    \vspace{3cm}
+
+    % Pipeline diagram
+    \begin{tikzpicture}[
+        node distance=1.3cm,
+        box/.style={rectangle, rounded corners=4pt, draw=accent, fill=accent!8,
+                    minimum width=3.5cm, minimum height=0.9cm,
+                    text centered, font=\small\bfseries},
+        arr/.style={-{Stealth[length=6pt]}, thick, color=accent!70},
+        label/.style={font=\scriptsize\itshape, color=gray},
+    ]
+        \node[box] (demo)  {1. Demo Collection};
+        \node[box, right=1.6cm of demo]  (zarr)   {2. Zarr Conversion};
+        \node[box, right=1.6cm of zarr]  (policy) {3. Policy Training};
+        \node[box, below=1.2cm of policy] (sae)   {4. SAE Training};
+        \node[box, left=1.6cm of sae]    (think)  {5. Thinking Extraction};
+        \node[box, left=1.6cm of think]  (label)  {6. Neuron Labelling};
+        \node[box, below=1.2cm of label] (vis)    {7. Visualisation};
+
+        \draw[arr] (demo)   -- node[above,label]{HDF5} (zarr);
+        \draw[arr] (zarr)   -- node[above,label]{.zarr} (policy);
+        \draw[arr] (policy) -- node[right,label]{checkpoint} (sae);
+        \draw[arr] (sae)    -- node[above,label]{sae.pt} (think);
+        \draw[arr] (think)  -- node[above,label]{profile} (label);
+        \draw[arr] (label)  -- node[right,label]{labels} (vis);
+    \end{tikzpicture}
+
+    \vfill
+    {\small\color{gray} Environments: MetaWorld $\cdot$ Adroit $\cdot$ Robosuite\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+Modern robot manipulation policies are typically deep neural networks that
+learn complex behaviours from demonstration data. While these policies can
+achieve impressive performance --- opening doors, grasping objects, inserting
+pegs --- they remain \emph{black boxes}. We can observe \emph{what} a policy
+does, but not \emph{why} it does it. This makes it difficult to:
+
+\begin{itemize}[leftmargin=*]
+    \item Diagnose failure cases when the policy breaks.
+    \item Trust the policy in safety-critical applications.
+    \item Transfer knowledge from one task to another.
+    \item Explain the policy's decisions to non-expert users.
+\end{itemize}
+
+\textbf{IPT (Interpretable Policy Thinking)} is a framework that
+addresses this problem. It takes a trained robot policy and answers the
+question: \emph{``What is this policy thinking at each moment?''}
+
+\subsection{The Core Idea}
+
+The approach is built on a simple observation:
+
+\begin{keyidea}
+A trained neural network compresses its understanding of the world into a
+\emph{latent feature vector} --- a list of numbers that summarises everything
+the network ``knows'' at a given moment. If we can decompose this feature
+vector into meaningful, human-readable components, we can read the policy's
+mind.
+\end{keyidea}
+
+To achieve this decomposition, IPT uses a \textbf{Sparse Autoencoder (SAE)}
+--- a technique originally developed for interpreting large language models
+\cite{bricken2023monosemanticity} --- adapted here for robot policy
+interpretation. The SAE takes the policy's compact 192-dimensional feature
+vector and expands it into a large, sparse representation of 8192 dimensions
+where only 32 are active at any time. Each active dimension corresponds to a
+single interpretable concept, such as ``arm is moving upward'' or ``gripper
+is closing.''
+
+\subsection{What This Report Covers}
+
+This report explains every component of the IPT pipeline from the ground up:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Section~\ref{sec:background}} --- Background on the
+          prerequisite concepts (point clouds, neural networks, autoencoders).
+    \item \textbf{Section~\ref{sec:demonstrations}} --- How expert
+          demonstrations are collected from simulated robot environments.
+    \item \textbf{Section~\ref{sec:pointnet}} --- How 3D point clouds are
+          processed using PointNet to produce feature vectors.
+    \item \textbf{Section~\ref{sec:flowmatching}} --- How the policy is
+          trained using Conditional Flow Matching.
+    \item \textbf{Section~\ref{sec:sae}} --- How the Sparse Autoencoder
+          decomposes the policy's representations.
+    \item \textbf{Section~\ref{sec:thinking}} --- How ``thinking profiles''
+          and neuron labels are extracted.
+    \item \textbf{Section~\ref{sec:visualization}} --- How the policy's
+          thinking is visualised frame-by-frame.
+    \item \textbf{Section~\ref{sec:finetuning}} --- How the SAE can be
+          integrated back into the policy for causal analysis.
+    \item \textbf{Section~\ref{sec:health}} --- How policy health monitoring
+          detects failure modes.
+\end{enumerate}
+
+
+% =============================================================================
+\section{Background}
+\label{sec:background}
+% =============================================================================
+
+This section introduces the foundational concepts needed to understand the
+rest of the report. Readers already familiar with these topics may skip ahead
+to Section~\ref{sec:demonstrations}.
+
+% -----------------------------------------------------------------------------
+\subsection{Point Clouds}
+\label{sec:bg-pointclouds}
+
+A \textbf{point cloud} is a set of 3D points, each described by its spatial
+coordinates $(x, y, z)$ and optionally additional features like colour
+$(r, g, b)$. Formally, a point cloud with $N$ points is:
+\begin{equation}
+    \mathcal{P} = \{ (\vect{p}_i, \vect{c}_i) \}_{i=1}^{N}, \quad
+    \vect{p}_i \in \R^3, \quad \vect{c}_i \in \R^3
+    \label{eq:pointcloud}
+\end{equation}
+which we represent as a matrix $P \in \R^{N \times 6}$ by stacking positions
+and colours.
+
+\begin{intuition}
+Think of a point cloud like a 3D photograph where instead of a flat grid of
+coloured pixels, you have a scattered collection of coloured dots floating in
+3D space. Each dot tells you ``there is a surface here, and it has this
+colour.'' Unlike images, point clouds directly capture the 3D geometry of the
+scene.
+\end{intuition}
+
+Point clouds are generated from depth cameras. Given an RGB image
+$I \in \R^{H \times W \times 3}$ and a depth buffer
+$D \in \R^{H \times W}$ (distance from camera to surface in metres),
+each pixel $(u, v)$ is \emph{unprojected} to a 3D point using the camera
+intrinsic matrix $K$ and extrinsic parameters (rotation $R$, translation
+$\vect{t}$):
+\begin{equation}
+    \vect{p} = R^{-1} \left( K^{-1}
+    \begin{pmatrix} u \\ v \\ 1 \end{pmatrix}
+    D(u,v) - \vect{t} \right)
+    \label{eq:unproject}
+\end{equation}
+
+The intrinsic matrix $K$ encodes the camera's focal length ($f_x$, $f_y$)
+and principal point ($c_x$, $c_y$):
+\begin{equation}
+    K = \begin{pmatrix}
+        f_x & 0   & c_x \\
+        0   & f_y & c_y \\
+        0   & 0   & 1
+    \end{pmatrix}
+\end{equation}
+
+% -----------------------------------------------------------------------------
+\subsection{Neural Networks as Function Approximators}
+\label{sec:bg-nn}
+
+A neural network is a parameterised function $f_\theta$ that maps inputs to
+outputs through a sequence of \emph{layers}. Each layer applies a linear
+transformation followed by a non-linear \emph{activation function}:
+\begin{equation}
+    \vect{h}^{(l)} = \sigma\!\left( W^{(l)} \vect{h}^{(l-1)} + \vect{b}^{(l)} \right)
+    \label{eq:nn-layer}
+\end{equation}
+where $W^{(l)}$ is a weight matrix, $\vect{b}^{(l)}$ is a bias vector, and
+$\sigma$ is an activation function such as $\ReLU(x) = \max(0, x)$.
+
+In the context of robot policies, the neural network takes sensor
+observations (point clouds, joint angles) as input and produces robot
+actions (motor commands) as output. The parameters $\theta = \{W^{(l)},
+\vect{b}^{(l)}\}$ are learned from expert demonstration data.
+
+% -----------------------------------------------------------------------------
+\subsection{Autoencoders}
+\label{sec:bg-ae}
+
+An \textbf{autoencoder} is a neural network trained to reconstruct its own
+input. It consists of two parts:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Encoder} $f: \R^d \to \R^m$ --- compresses the input to a
+          lower-dimensional (or higher-dimensional) \emph{latent code}.
+    \item \textbf{Decoder} $g: \R^m \to \R^d$ --- reconstructs the input
+          from the latent code.
+\end{itemize}
+
+The training objective is to minimise \emph{reconstruction error}:
+\begin{equation}
+    \mathcal{L} = \| \vect{x} - g(f(\vect{x})) \|^2
+    \label{eq:ae-loss}
+\end{equation}
+
+\begin{intuition}
+An autoencoder is like a compression algorithm. Imagine describing a
+photograph in exactly 10 words (encoder), then having someone else recreate
+the photograph from those 10 words (decoder). The better the reconstruction,
+the more information those 10 words capture. Training the autoencoder is like
+practicing this game until the descriptions become maximally informative.
+\end{intuition}
+
+When $m < d$, the autoencoder learns a compressed representation (like PCA).
+When $m > d$, it is called \emph{overcomplete}, and additional constraints
+(like sparsity) are needed to prevent trivial solutions.
+
+% -----------------------------------------------------------------------------
+\subsection{The Superposition Problem}
+\label{sec:bg-superposition}
+
+To understand why interpreting neural networks is hard --- and why Sparse
+Autoencoders are the right solution --- we need to understand
+\textbf{superposition}. This concept, formalised by
+Elhage et al.~\cite{elhage2022superposition}, is the central obstacle to
+neural network interpretability.
+
+\subsubsection*{Features vs.\ Neurons}
+
+A trained neural network develops internal \textbf{features} --- abstract
+concepts it has learned to detect. For a robot policy, these might include:
+
+\begin{itemize}[leftmargin=*]
+    \item ``arm is above the door handle''
+    \item ``gripper is fully open''
+    \item ``object is within reach''
+    \item ``wrist is rotated 90$^\circ$''
+\end{itemize}
+
+The ideal scenario for interpretability would be a \textbf{one-to-one}
+correspondence between features and neurons: neuron 1 fires if and only if
+the arm is above the handle, neuron 2 fires if and only if the gripper is
+open, and so on. If this held, we could simply read off the neuron
+activations to know exactly what the policy is ``thinking.'' This property
+is called \textbf{monosemanticity} --- each neuron has a single semantic
+meaning.
+
+In practice, this does not happen. The reason is a fundamental
+mismatch between the number of features the network needs and the number
+of neurons it has.
+
+\subsubsection*{Why Superposition Occurs: A Capacity Argument}
+
+Consider a robot policy whose encoder produces a feature vector
+$\vect{z} \in \R^d$ with $d = 192$ dimensions. But the number of
+distinct concepts the policy must track --- object positions, joint angles,
+task phase, contact states, relative geometries --- is far larger than 192.
+Call this number $F$, and suppose $F \gg d$.
+
+If each concept were assigned its own dedicated neuron, the network would
+need $F$ dimensions, but it only has $d$. So the network must find a way to
+pack $F$ concepts into $d$ dimensions. It does so by representing each
+concept $i$ as a \emph{direction} $\vect{f}_i \in \R^d$ in activation space
+(not necessarily aligned with any coordinate axis), and encoding the
+presence of concept $i$ as a component along that direction:
+
+\begin{equation}
+    \vect{z} = \sum_{i=1}^{F} \alpha_i \, \vect{f}_i
+    \label{eq:superposition}
+\end{equation}
+
+where $\alpha_i \geq 0$ is the activation strength of concept $i$. This is
+possible even when $F > d$ because the concept directions $\vect{f}_i$ need
+not be orthogonal --- they can be \emph{nearly orthogonal}.
+
+\subsubsection*{The Geometry of Nearly-Orthogonal Vectors}
+
+In $\R^d$, there can be at most $d$ mutually orthogonal vectors. But there
+can be \emph{exponentially many} vectors that are \emph{nearly} orthogonal.
+Specifically, one can find a set of $F$ unit vectors in $\R^d$ such that:
+
+\begin{equation}
+    |\langle \vect{f}_i, \vect{f}_j \rangle| \leq \epsilon
+    \quad \text{for all } i \neq j
+    \label{eq:nearly-orthogonal}
+\end{equation}
+
+for some small $\epsilon > 0$, where
+$F$ can be much larger than $d$. For example, the vertices of a regular
+simplex in $\R^d$ give $d + 1$ vectors with pairwise inner products
+$-1/d$, and random vectors in high dimensions have inner products
+concentrating around zero.
+
+This means a 192-dimensional space can accommodate thousands of
+nearly-orthogonal concept directions. The network exploits this geometric
+fact to represent far more concepts than it has neurons.
+
+\subsubsection*{The Cost: Interference and Polysemanticity}
+
+Superposition is efficient but comes at a cost. When we try to read out
+concept $i$ by projecting $\vect{z}$ onto direction $\vect{f}_i$, we get:
+
+\begin{equation}
+    \langle \vect{z}, \vect{f}_i \rangle
+    = \alpha_i \underbrace{\|\vect{f}_i\|^2}_{= 1}
+    + \sum_{j \neq i} \alpha_j
+      \underbrace{\langle \vect{f}_j, \vect{f}_i \rangle}_{\text{interference}}
+    = \alpha_i + \underbrace{\sum_{j \neq i} \alpha_j
+      \langle \vect{f}_j, \vect{f}_i \rangle}_{\text{cross-talk noise}}
+    \label{eq:interference}
+\end{equation}
+
+The first term $\alpha_i$ is the true activation we want. The sum is
+\textbf{interference} from all other concepts. Because the directions are
+only \emph{nearly} orthogonal ($\langle \vect{f}_j, \vect{f}_i \rangle
+\neq 0$), every readout is contaminated by every other active concept.
+
+This interference manifests as \textbf{polysemanticity}: when we look at
+a single coordinate of $\vect{z}$, we see a mixture of multiple concept
+activations. Neuron 42 might respond to arm height \emph{and} gripper
+aperture \emph{and} object proximity, because all three concept directions
+have non-zero components along that coordinate axis. There is no way to
+determine, from neuron 42's value alone, which concept caused it to fire.
+
+\begin{keyidea}
+\textbf{The superposition hypothesis} \cite{elhage2022superposition}:
+Neural networks represent more features than they have dimensions by
+encoding features as nearly-orthogonal directions in activation space.
+This is computationally advantageous (more concepts can be stored) but
+catastrophic for interpretability (each neuron reflects many concepts).
+\end{keyidea}
+
+\subsubsection*{When Does Superposition Happen?}
+
+Elhage et al.\ \cite{elhage2022superposition} showed with toy models that
+superposition is governed by two factors:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Feature sparsity}: If concepts are \emph{sparse}
+          (only a few are active at any given time), the interference
+          term in Eq.~\eqref{eq:interference} is usually small because
+          most $\alpha_j = 0$. The network can tolerate more superposition
+          when features are sparse.
+    \item \textbf{Feature importance}: More important features are
+          allocated directions closer to orthogonal (less interference),
+          while less important features are packed more densely.
+\end{enumerate}
+
+Robot manipulation features are indeed sparse: at any given moment,
+the robot is typically in one task phase (approach \emph{or} grasp
+\emph{or} lift), the gripper is either open \emph{or} closed, and the
+arm is moving in one direction. This sparsity is exactly what makes
+superposition viable --- and what SAEs will exploit to reverse it.
+
+
+% =============================================================================
+\section{Expert Demonstration Collection}
+\label{sec:demonstrations}
+% =============================================================================
+
+The first step of the pipeline is to collect high-quality demonstrations
+from expert robot policies. These demonstrations serve as training data for
+the policy network.
+
+\subsection{Simulation Environments}
+
+IPT supports three robot simulation environments, summarised in
+Table~\ref{tab:envs}:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Environment} & \textbf{Robot} & \textbf{State dim} & \textbf{Action dim}
+    & \textbf{Views} & \textbf{Example tasks} \\
+\midrule
+MetaWorld & Sawyer arm      & 4   & 4  & 1 & door-open, drawer-open \\
+Adroit    & Shadow Hand     & 24  & 24 & 1 & door, hammer, pen \\
+Robosuite & Franka Panda    & 21  & 7  & 2 & Lift, PickPlace \\
+\bottomrule
+\end{tabular}
+\caption{Supported simulation environments.}
+\label{tab:envs}
+\end{table}
+
+Each environment provides:
+\begin{itemize}[leftmargin=*]
+    \item A \textbf{state vector} $\vect{s}_t \in \R^{d_s}$ containing the
+          robot's proprioceptive information (joint angles, end-effector
+          position, gripper state).
+    \item An \textbf{action vector} $\vect{a}_t \in \R^{d_a}$ specifying
+          motor commands (joint torques or Cartesian velocities).
+    \item One or two \textbf{depth cameras} that produce point clouds.
+\end{itemize}
+
+\subsection{The Demonstration Collection Process}
+
+For each task, a scripted expert policy (or a pre-trained reinforcement
+learning policy for Adroit \cite{wang2022vrl3}) generates rollouts in the MuJoCo
+physics simulator. The process works as follows:
+
+\begin{algorithm}[H]
+\caption{Expert Demonstration Collection}
+\begin{algorithmic}[1]
+\Require Task name, number of demos $M$, success threshold $\tau$
+\State $\text{demos} \gets []$
+\While{$|\text{demos}| < M$}
+    \State Reset environment to random initial state
+    \For{$t = 0, 1, \ldots, T_{\max}$}
+        \State $\vect{a}_t \gets \text{expert\_policy}(\vect{s}_t)$
+        \State Execute $\vect{a}_t$; observe $\vect{s}_{t+1}$, reward $r_t$
+        \State Render RGB image $I_t$ and depth map $D_t$ from camera(s)
+        \State Unproject to point cloud $\mathcal{P}_t$ using Eq.~\eqref{eq:unproject}
+    \EndFor
+    \If{$\sum_t r_t \geq \tau$} \Comment{Only keep successful episodes}
+        \State Append episode to demos
+    \EndIf
+\EndWhile
+\State Save all demos to HDF5 file
+\end{algorithmic}
+\end{algorithm}
+
+A critical design choice is \textbf{quality filtering}: only successful
+rollouts are saved. This ensures the policy trains exclusively on correct
+behaviour, not on failed attempts.
+
+\subsection{Data Format}
+
+Each demonstration produces:
+\begin{itemize}[leftmargin=*]
+    \item Point clouds $\mathcal{P}_t \in \R^{8192 \times 6}$ (8192 points,
+          each with $xyz$ + $rgb$), from each camera.
+    \item State vectors $\vect{s}_t \in \R^{d_s}$ (varies by environment).
+    \item Action vectors $\vect{a}_t \in \R^{d_a}$ (varies by environment).
+\end{itemize}
+
+The data is saved to HDF5 files, then converted to \textbf{zarr} format
+(a chunked, compressed array store) for efficient training I/O. During
+conversion, point clouds are subsampled from 8192 to 1024 points using
+\textbf{Farthest Point Sampling (FPS)} --- an algorithm that iteratively
+selects the point farthest from all previously selected points, ensuring even
+spatial coverage.
+
+
+% =============================================================================
+\section{PointNet: Learning from Point Clouds}
+\label{sec:pointnet}
+% =============================================================================
+
+The robot observes the world through 3D point clouds, but neural networks
+need fixed-size vector inputs. \textbf{PointNet} \cite{qi2017pointnet}
+bridges this gap by processing raw point clouds directly (without
+converting them to voxel grids or meshes) to produce a compact feature
+vector.
+
+\subsection{The Challenge of Point Cloud Input}
+
+A point cloud $\mathcal{P} = \{\vect{p}_1, \ldots, \vect{p}_N\}$ has two
+properties that make it difficult for standard neural networks:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Unordered}: The points have no canonical ordering. The
+          same scene can be represented by the same set of points listed in
+          any order. The network's output must be \emph{permutation
+          invariant}: $f(\vect{p}_1, \vect{p}_2, \ldots) = f(\vect{p}_2,
+          \vect{p}_1, \ldots)$.
+    \item \textbf{Variable size}: Different scenes may have different numbers
+          of points (though we fix $N = 1024$ by subsampling).
+\end{enumerate}
+
+\subsection{PointNet Architecture}
+
+PointNet solves the permutation invariance problem with a simple and elegant
+architecture:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Per-point MLP}: Apply the same multi-layer perceptron (MLP)
+          independently to each point. This step lifts each 6D point
+          $(x,y,z,r,g,b)$ to a higher-dimensional space:
+    \begin{equation}
+        \vect{h}_i = \text{MLP}(\vect{p}_i) \in \R^{256}
+        \quad \text{for each } i = 1, \ldots, N
+    \end{equation}
+    The MLP consists of fully connected layers with LayerNorm and ReLU
+    activations, with channel dimensions $[6 \to 64 \to 128 \to 256]$.
+
+    \item \textbf{Symmetric aggregation}: Aggregate all per-point features
+          using max-pooling, which is permutation invariant:
+    \begin{equation}
+        \vect{g} = \max_{i=1}^{N} \vect{h}_i \in \R^{256}
+    \end{equation}
+    where the max is taken element-wise across all $N$ points.
+
+    \item \textbf{Output projection}: A final linear layer projects the
+          global feature to the desired output dimension:
+    \begin{equation}
+        \vect{z}_{\text{pc}} = W_{\text{out}} \vect{g} + \vect{b}_{\text{out}} \in \R^{64}
+    \end{equation}
+\end{enumerate}
+
+\begin{intuition}
+The per-point MLP learns to judge each point individually (``this point is
+on the door handle,'' ``this point is on the table''). Max-pooling then
+selects the most informative judgments across all points. The result is a
+compact summary $\vect{z}_{\text{pc}}$ that captures the scene's most salient
+geometric and colour features, regardless of point ordering.
+\end{intuition}
+
+The full architecture is illustrated in Figure~\ref{fig:pointnet}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, rounded corners=3pt, draw=accent, fill=accent!8,
+                minimum width=2.2cm, minimum height=0.7cm, text centered,
+                font=\small},
+    arr/.style={-{Stealth[length=5pt]}, thick, color=accent!70},
+    dim/.style={font=\scriptsize\itshape, color=gray},
+]
+    \node[box] (input) {Input Point};
+    \node[dim, below=0.1cm of input] {$(x,y,z,r,g,b)$};
+
+    \node[box, right=1.2cm of input] (fc1) {FC + LN + ReLU};
+    \node[dim, below=0.1cm of fc1] {$6 \to 64$};
+
+    \node[box, right=1.2cm of fc1] (fc2) {FC + LN + ReLU};
+    \node[dim, below=0.1cm of fc2] {$64 \to 128$};
+
+    \node[box, right=1.2cm of fc2] (fc3) {FC + LN + ReLU};
+    \node[dim, below=0.1cm of fc3] {$128 \to 256$};
+
+    \node[box, right=1.2cm of fc3, fill=orange!15, draw=orange] (pool)
+        {Max Pool};
+    \node[dim, below=0.1cm of pool] {$N \to 1$};
+
+    \node[box, right=1.2cm of pool] (proj) {Linear};
+    \node[dim, below=0.1cm of proj] {$256 \to 64$};
+
+    \draw[arr] (input) -- (fc1);
+    \draw[arr] (fc1)   -- (fc2);
+    \draw[arr] (fc2)   -- (fc3);
+    \draw[arr] (fc3)   -- (pool);
+    \draw[arr] (pool)  -- (proj);
+
+    \draw[decorate, decoration={brace, amplitude=5pt, raise=8pt}, thick, accent]
+        (input.north west) -- (fc3.north east)
+        node[midway, above=14pt, font=\small\bfseries, color=accent]
+        {Applied to each point independently};
+\end{tikzpicture}
+\caption{PointNet encoder architecture. The per-point MLP transforms each
+point independently. Max-pooling aggregates across all $N$ points to produce
+a permutation-invariant global feature vector.}
+\label{fig:pointnet}
+\end{figure}
+
+\subsection{State Encoding}
+
+In addition to the point cloud, the robot provides a proprioceptive state
+vector $\vect{s}_t$ (e.g., joint angles, gripper state). A separate MLP
+encodes this into a 64-dimensional feature:
+\begin{equation}
+    \vect{z}_{\text{state}} = \text{MLP}_{\text{state}}(\vect{s}_t) \in \R^{64}
+\end{equation}
+
+\subsection{Combined Observation Feature}
+
+The final observation feature is the concatenation of the point cloud
+feature(s) and the state feature. For a single-view setup:
+\begin{equation}
+    \vect{z} = [\vect{z}_{\text{pc}} \;||\; \vect{z}_{\text{state}}] \in \R^{128}
+    \label{eq:obs-feature-single}
+\end{equation}
+
+For dual-view setups (e.g., Robosuite with two cameras), each camera has its
+own PointNet encoder, and the features are concatenated:
+\begin{equation}
+    \vect{z} = [\vect{z}_{\text{pc1}} \;||\; \vect{z}_{\text{pc2}}
+                \;||\; \vect{z}_{\text{state}}] \in \R^{192}
+    \label{eq:obs-feature-dual}
+\end{equation}
+
+This feature vector $\vect{z}$ is the input to the action prediction
+network. It is also the representation that the SAE will later decompose for
+interpretation.
+
+
+% =============================================================================
+\section{Conditional Flow Matching Policy}
+\label{sec:flowmatching}
+% =============================================================================
+
+With the observation feature $\vect{z}$ in hand, the next challenge is to
+predict robot actions. IPT uses \textbf{Conditional Flow Matching (CFM)}
+\cite{lipman2022flow}, a generative modelling technique that learns to
+transform random noise into valid action trajectories.
+
+\subsection{Why Not Just Predict Actions Directly?}
+
+A simpler approach would be to train a network that directly predicts the
+action: $\hat{\vect{a}} = f_\theta(\vect{z})$. This works for simple tasks,
+but fails for complex manipulation because:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Multi-modality}: Given the same observation, there may be
+          multiple valid actions (e.g., reach from the left \emph{or} the
+          right). A direct predictor averages them, producing an invalid
+          in-between action.
+    \item \textbf{Temporal coherence}: The robot needs to predict not just
+          the next action, but a smooth \emph{trajectory} of actions over
+          multiple future steps.
+\end{itemize}
+
+Flow matching addresses both issues by modelling the full
+\emph{distribution} of valid action trajectories, rather than a single
+point prediction.
+
+\subsection{The Flow Matching Idea}
+
+The core idea is to learn a smooth path from a simple known distribution
+(Gaussian noise) to the complex data distribution (expert actions). This
+path is parameterised as a velocity field.
+
+\begin{keyidea}
+Imagine a particle starting at a random position in space (noise). Flow
+matching learns a velocity field --- a set of arrows at every point in space
+--- that tells the particle how to move. If the particle follows these arrows
+from time $t=0$ to $t=1$, it arrives at a valid action trajectory. The
+velocity field is conditioned on the current observation, so different
+observations lead to different actions.
+\end{keyidea}
+
+Formally, define a time-dependent path between noise $\vect{a}_0 \sim
+\mathcal{N}(\vect{0}, \mat{I})$ and a clean action trajectory
+$\vect{a}_1$ from the training data:
+\begin{equation}
+    \vect{a}_t = (1 - t)\,\vect{a}_0 + t\,\vect{a}_1,
+    \quad t \in [0, 1]
+    \label{eq:interpolation}
+\end{equation}
+
+This is simply a linear interpolation: at $t = 0$ we have pure noise; at
+$t = 1$ we have the clean action. The \textbf{conditional velocity field}
+along this path is constant:
+\begin{equation}
+    \vect{v}(\vect{a}_t \mid \vect{a}_1) = \vect{a}_1 - \vect{a}_0
+    \label{eq:velocity}
+\end{equation}
+
+\subsection{Training Objective}
+
+The policy network $v_\theta$ is trained to predict this velocity field at
+any point along the interpolation path, conditioned on the observation
+feature $\vect{z}$:
+\begin{equation}
+    \mathcal{L}_{\text{CFM}} = \E_{t \sim \mathcal{U}[0,1], \;
+    \vect{a}_0 \sim \mathcal{N}(\vect{0},\mat{I}), \;
+    \vect{a}_1 \sim p_{\text{data}}}
+    \left[
+        \left\| v_\theta(\vect{a}_t, t, \vect{z}) -
+        (\vect{a}_1 - \vect{a}_0) \right\|^2
+    \right]
+    \label{eq:cfm-loss}
+\end{equation}
+
+In words: sample a random time $t$, a random noise vector $\vect{a}_0$,
+and a training action trajectory $\vect{a}_1$. Interpolate them to get
+$\vect{a}_t$. Train the network to predict the velocity
+$(\vect{a}_1 - \vect{a}_0)$ that would move from noise to data.
+
+\subsection{Inference: Generating Actions}
+
+At test time, the trained velocity field is integrated using an ODE solver
+to transport noise to an action trajectory:
+
+\begin{algorithm}[H]
+\caption{Action Generation via Flow Matching}
+\begin{algorithmic}[1]
+\Require Observation feature $\vect{z}$, number of ODE steps $S = 30$
+\State $\vect{a}_0 \sim \mathcal{N}(\vect{0}, \mat{I})$
+    \Comment{Start from noise}
+\State $\Delta t \gets 1/S$
+\For{$s = 0, 1, \ldots, S-1$}
+    \State $t \gets s \cdot \Delta t$
+    \State $\vect{v} \gets v_\theta(\vect{a}_t, t, \vect{z})$
+        \Comment{Predict velocity}
+    \State $\vect{a}_{t+\Delta t} \gets \vect{a}_t + \Delta t \cdot \vect{v}$
+        \Comment{Euler step}
+\EndFor
+\State \Return $\vect{a}_1$ \Comment{Clean action trajectory}
+\end{algorithmic}
+\end{algorithm}
+
+The result is a trajectory of $T_h = 16$ future actions, of which the first
+$T_a = 8$ are executed before re-planning.
+
+\subsection{Velocity Field Network: Conditional UNet1D}
+
+The velocity field $v_\theta$ is parameterised as a \textbf{1D UNet} --- an
+encoder-decoder architecture with skip connections, operating over the
+temporal dimension of the action trajectory.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    block/.style={rectangle, rounded corners=2pt, draw=accent, fill=accent!8,
+                  minimum width=1.6cm, minimum height=0.6cm, text centered,
+                  font=\scriptsize},
+    cond/.style={rectangle, rounded corners=2pt, draw=orange, fill=orange!10,
+                 minimum width=1.5cm, minimum height=0.5cm, text centered,
+                 font=\scriptsize},
+    arr/.style={-{Stealth[length=4pt]}, thick, color=accent!60},
+    skip/.style={-{Stealth[length=4pt]}, thick, dashed, color=codegreen!60},
+]
+    % Encoder path
+    \node[block] (in) {Input\\$T \times d_a$};
+    \node[block, right=0.8cm of in] (d1) {Down Block\\$256$};
+    \node[block, right=0.8cm of d1] (d2) {Down Block\\$512$};
+    \node[block, right=0.8cm of d2] (d3) {Down Block\\$1024$};
+
+    % Decoder path
+    \node[block, right=0.8cm of d3] (u3) {Up Block\\$512$};
+    \node[block, right=0.8cm of u3] (u2) {Up Block\\$256$};
+    \node[block, right=0.8cm of u2] (out) {Output\\$T \times d_a$};
+
+    % Conditioning
+    \node[cond, below=0.6cm of d2] (film) {FiLM: $\gamma \odot x + \beta$};
+    \node[cond, below=0.4cm of film] (obs) {Obs Feature $\vect{z}$};
+
+    \draw[arr] (in)  -- (d1);
+    \draw[arr] (d1)  -- (d2);
+    \draw[arr] (d2)  -- (d3);
+    \draw[arr] (d3)  -- (u3);
+    \draw[arr] (u3)  -- (u2);
+    \draw[arr] (u2)  -- (out);
+
+    % Skip connections
+    \draw[skip] (d1.north) .. controls +(0,0.6) and +(0,0.6) .. (u2.north);
+    \draw[skip] (d2.north) .. controls +(0,0.8) and +(0,0.8) .. (u3.north);
+
+    % FiLM arrows
+    \draw[-{Stealth[length=4pt]}, thick, orange!70]
+        (obs) -- (film);
+    \draw[-{Stealth[length=4pt]}, thick, orange!70]
+        (film) -- (d2);
+\end{tikzpicture}
+\caption{Conditional UNet1D architecture. The observation feature $\vect{z}$
+conditions the UNet via FiLM --- learned affine transformations
+$\gamma(\vect{z}) \odot \vect{x} + \beta(\vect{z})$ applied at each
+resolution level.}
+\label{fig:unet}
+\end{figure}
+
+\textbf{FiLM conditioning} \cite{perez2018film} injects the observation
+information by modulating intermediate features:
+\begin{equation}
+    \text{FiLM}(\vect{x}, \vect{z}) = \gamma(\vect{z}) \odot \vect{x}
+    + \beta(\vect{z})
+    \label{eq:film}
+\end{equation}
+where $\gamma(\vect{z})$ and $\beta(\vect{z})$ are learned linear
+projections of the conditioning vector. This is more expressive than
+simple concatenation because it allows the observation to
+\emph{multiplicatively} modulate the action features.
+
+\subsection{Training Hyperparameters}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Default Value} \\
+\midrule
+Prediction horizon         & $T_h$     & 16 timesteps \\
+Observation steps           & $T_{\text{obs}}$ & 2 \\
+Action steps per inference  & $T_a$     & 8 \\
+UNet down dimensions        & ---       & $[256, 512, 1024]$ \\
+PointNet output dimension   & ---       & 64 per view \\
+Encoder output dimension    & $d_z$     & 128 or 192 \\
+Learning rate               & $\eta$    & $1 \times 10^{-4}$ (cosine decay) \\
+Optimiser                   & ---       & AdamW ($\beta_1=0.95$, $\beta_2=0.999$) \\
+Batch size                  & $B$       & 32 \\
+ODE integration steps       & $S$       & 30 \\
+Training epochs             & ---       & 400 \\
+\bottomrule
+\end{tabular}
+\caption{Default training hyperparameters.}
+\label{tab:hyperparams}
+\end{table}
+
+
+% =============================================================================
+\section{Sparse Autoencoder for Policy Interpretation}
+\label{sec:sae}
+% =============================================================================
+
+This is the central contribution of the IPT framework. Once a policy is
+trained, the Sparse Autoencoder (SAE) is used to ``open the black box'' and
+understand what the policy has learned. This section formalises \emph{why}
+an overcomplete sparse dictionary achieves monosemanticity and provides
+the mathematical argument connecting superposition to its resolution.
+
+\subsection{Motivation: From Superposition to Dictionary Learning}
+
+Recall from Section~\ref{sec:bg-superposition} that the policy encoder
+represents $F$ concepts in a $d$-dimensional space ($F \gg d$) via
+superposition:
+\begin{equation}
+    \vect{z} = \sum_{i=1}^{F} \alpha_i \, \vect{f}_i,
+    \quad \vect{f}_i \in \R^d,
+    \quad \alpha_i \geq 0
+    \tag{\ref{eq:superposition} revisited}
+\end{equation}
+The concept directions $\{\vect{f}_i\}$ are not orthogonal, so we cannot
+recover the individual $\alpha_i$ from $\vect{z}$ without interference
+(Eq.~\ref{eq:interference}). The fundamental problem is:
+
+\begin{quote}
+\emph{We know $\vect{z}$ and want to find the $\alpha_i$'s, but the
+system is underdetermined ($F > d$) and the basis $\{\vect{f}_i\}$ is
+unknown.}
+\end{quote}
+
+This is precisely the problem of \textbf{dictionary learning}: given a set
+of observed vectors $\{\vect{z}_1, \ldots, \vect{z}_N\}$, find a
+\emph{dictionary} of directions $\{\vect{d}_1, \ldots, \vect{d}_M\}$ and
+sparse coefficients $\{\vect{h}_1, \ldots, \vect{h}_N\}$ such that:
+\begin{equation}
+    \vect{z}_t \approx \sum_{j=1}^{M} h_{j,t} \, \vect{d}_j
+    \quad \text{with } \|\vect{h}_t\|_0 \leq k
+    \label{eq:dict-learning}
+\end{equation}
+If successful, each dictionary element $\vect{d}_j$ approximates one of the
+network's true concept directions $\vect{f}_i$, and each coefficient $h_{j,t}$
+approximates the true concept activation $\alpha_{i,t}$. The Sparse
+Autoencoder is a neural-network-based approach to solving this dictionary
+learning problem.
+
+\subsection{Why Overcompleteness and Sparsity Together Yield Monosemanticity}
+\label{sec:why-mono}
+
+The claim that an overcomplete sparse dictionary produces monosemantic
+neurons is not magic --- it follows from a precise mathematical argument.
+We present it in three steps.
+
+\subsubsection*{Step 1: Overcompleteness Provides Sufficient Capacity}
+
+The SAE expands the representation from $d = 192$ dimensions to
+$M = 8192$ dimensions. Since $M \gg F$ (8192 dictionary elements
+for perhaps a few hundred true concepts), the dictionary has \emph{more
+than enough} capacity to assign a \emph{dedicated} direction to each true
+concept. There is no longer any pressure to reuse directions for multiple
+concepts.
+
+In contrast, the original $d$-dimensional space forced the network to
+pack $F > d$ concepts via superposition. By expanding to $M > F$,
+we remove this bottleneck.
+
+\begin{intuition}
+Imagine a classroom with 192 seats (dimensions) and 500 students (concepts).
+With 192 seats, students must share --- two or three per seat
+(polysemanticity). If we move to an auditorium with 8192 seats
+(overcomplete dictionary), every student gets their own seat
+(monosemanticity).
+\end{intuition}
+
+\subsubsection*{Step 2: Sparsity Prevents Degenerate Solutions}
+
+Overcompleteness alone is not enough. Without a sparsity constraint, the
+autoencoder could learn any of infinitely many decompositions of
+$\vect{z}$, most of which would not correspond to meaningful concepts.
+For example, it could spread the representation uniformly across all
+8192 dimensions, recovering nothing interpretable.
+
+The sparsity constraint ($\|\vect{h}\|_0 \leq k = 32$) resolves this
+ambiguity. To see why, consider the reconstruction objective:
+\begin{equation}
+    \min_{\{\vect{d}_j\}, \{\vect{h}_t\}} \;
+    \sum_{t=1}^{N} \left\|\vect{z}_t - \sum_{j=1}^{M} h_{j,t} \vect{d}_j
+    \right\|^2
+    \quad \text{subject to } \|\vect{h}_t\|_0 \leq k \; \forall t
+    \label{eq:sparse-objective}
+\end{equation}
+
+Now suppose two true concepts $\vect{f}_a$ and $\vect{f}_b$ are both
+active in only 5\% of frames, and they never co-occur (as is typical for
+concepts in different task phases). The optimal solution under the
+sparsity constraint assigns them to \emph{separate} dictionary elements
+$\vect{d}_j \approx \vect{f}_a$ and $\vect{d}_k \approx \vect{f}_b$,
+because:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Separate is cheaper}: If $\vect{f}_a$ and
+         $\vect{f}_b$ share a dictionary element $\vect{d}_m$, then
+         $\vect{d}_m$ must be some compromise direction that is not
+         perfectly aligned with either --- increasing reconstruction
+         error for both.
+    \item \textbf{Separate does not cost sparsity}: Since the two
+         concepts never co-occur, splitting them into two dictionary
+         elements does not increase the number of active elements
+         per frame.
+    \item \textbf{Merging wastes sparsity budget}: If two unrelated
+         concepts share a neuron, it fires on frames where \emph{either}
+         concept is active, making its firing rate the \emph{sum} of
+         both individual rates. A merged neuron that fires 10\% of the
+         time consumes the sparsity budget (only 32 active per frame)
+         more aggressively than two neurons each firing 5\%.
+\end{enumerate}
+
+Thus, the sparsity constraint creates an \emph{incentive} for the
+dictionary to assign distinct elements to distinct concepts.
+
+\subsubsection*{Step 3: Formal Connection --- Sparse Recovery Guarantees}
+
+The argument above is made rigorous by results from \textbf{compressed
+sensing} \cite{candes2006robust}. The key result is:
+
+\begin{quote}
+\textit{If the true representation $\vect{\alpha}$ is $k$-sparse and the
+dictionary $D$ satisfies a \emph{Restricted Isometry Property} (RIP) ---
+which holds with high probability for overcomplete dictionaries with
+nearly-orthogonal columns --- then the sparse decomposition is
+\textbf{unique} and recoverable.}
+\end{quote}
+
+Formally, a matrix $D \in \R^{d \times M}$ satisfies the RIP of order $k$
+with constant $\delta_k \in (0, 1)$ if for all $k$-sparse vectors
+$\vect{h}$:
+\begin{equation}
+    (1 - \delta_k) \|\vect{h}\|^2 \leq \|D\vect{h}\|^2
+    \leq (1 + \delta_k) \|\vect{h}\|^2
+    \label{eq:rip}
+\end{equation}
+
+This means that when $D$ acts on any $k$-sparse vector, it approximately
+preserves its norm --- it behaves like a (near-)isometry on sparse vectors.
+When RIP holds, the sparse decomposition $\vect{z} = D\vect{h}$ can be
+\emph{inverted}: given $\vect{z}$ and $D$, there is exactly one $k$-sparse
+$\vect{h}$ that satisfies the equation (up to small error).
+
+The SAE's decoder matrix $W_{\text{dec}}$ plays the role of $D$, and the
+unit-norm constraint on decoder columns (Eq.~\ref{eq:dec-norm})
+helps maintain the near-isometry property. When training converges, the
+SAE encoder learns the (approximate) inverse map: given $\vect{z}$,
+find the unique $k$-sparse $\vect{h}$ such that
+$W_{\text{dec}} \vect{h} \approx \vect{z}$.
+
+\begin{keyidea}
+\textbf{Why monosemanticity emerges:} The combination of
+overcompleteness ($M \gg d$), sparsity ($k \ll M$), and
+reconstruction fidelity forces the dictionary to align each element
+with a single true concept direction. Merging concepts into one
+dictionary element increases reconstruction error; splitting costs
+nothing because features are sparse. Therefore, the optimal dictionary
+is one where each element corresponds to exactly one concept ---
+monosemanticity.
+\end{keyidea}
+
+\subsection{Quantitative Conditions for Monosemanticity}
+
+The argument above predicts that monosemanticity improves when:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{The expansion ratio $M/d$ is large}: More dictionary
+          elements relative to the input dimension means more capacity to
+          separate concepts. In IPT, $M/d = 8192/192 \approx 43\times$.
+
+    \item \textbf{The sparsity ratio $k/M$ is small}: Fewer active
+          elements per frame means less ambiguity and stronger separation
+          pressure. In IPT, $k/M = 32/8192 \approx 0.4\%$.
+
+    \item \textbf{True features are sparse}: If each concept is active
+          in only a small fraction of frames, different concepts rarely
+          co-occur, reducing interference. Robot manipulation features are
+          naturally sparse --- e.g., ``gripper closing'' occurs in perhaps
+          10--15\% of a trajectory.
+
+    \item \textbf{Reconstruction error is low}: High reconstruction
+          fidelity means the dictionary faithfully captures the structure
+          of the original representation. A well-trained SAE achieves
+          $< 5\%$ relative reconstruction error.
+\end{enumerate}
+
+These conditions are empirically verifiable. In practice, we confirm
+monosemanticity by computing Pearson correlations between each dictionary
+element's activation and known state/action signals
+(Section~\ref{sec:thinking}): a monosemantic neuron shows high
+correlation with exactly one signal dimension and low correlation with
+all others.
+
+\subsection{Architecture: TopK Sparse Autoencoder}
+
+The TopK SAE consists of three components:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Pre-bias centering}: A learned bias $\vect{b}_{\text{pre}}$
+          that centres the input distribution:
+    \begin{equation}
+        \vect{x}_c = \vect{z} - \vect{b}_{\text{pre}}
+    \end{equation}
+
+    \item \textbf{Sparse encoder}: A linear layer followed by ReLU
+          activation and TopK selection:
+    \begin{equation}
+        \vect{h}_{\text{pre}} = W_{\text{enc}} \vect{x}_c
+        + \vect{b}_{\text{enc}}
+    \end{equation}
+    \begin{equation}
+        \vect{h} = \TopK_k\!\left(\ReLU(\vect{h}_{\text{pre}})\right)
+        \in \R^{8192}
+        \label{eq:topk-encode}
+    \end{equation}
+    The $\TopK_k$ operation keeps only the $k = 32$ largest values and sets
+    all others to zero.
+
+    \item \textbf{Linear decoder}: Reconstructs the original feature vector
+          using a linear map plus the pre-bias:
+    \begin{equation}
+        \hat{\vect{z}} = W_{\text{dec}} \vect{h} + \vect{b}_{\text{pre}}
+        \label{eq:sae-decode}
+    \end{equation}
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, rounded corners=3pt, draw=accent, fill=accent!8,
+                minimum height=0.7cm, text centered, font=\small},
+    arr/.style={-{Stealth[length=5pt]}, thick, color=accent!70},
+    dim/.style={font=\scriptsize\itshape, color=gray},
+    sparse/.style={rectangle, rounded corners=3pt, draw=highlight,
+                   fill=highlight!8, minimum height=0.7cm, text centered,
+                   font=\small},
+]
+    \node[box, minimum width=2cm] (input)
+        {$\vect{z}$};
+    \node[dim, below=0.05cm of input] {$d = 192$};
+
+    \node[box, right=1.2cm of input, minimum width=2cm] (center)
+        {Centre};
+    \node[dim, below=0.05cm of center] {$\vect{z} - \vect{b}_{\text{pre}}$};
+
+    \node[box, right=1.2cm of center, minimum width=2cm] (enc)
+        {$W_{\text{enc}} + \vect{b}_{\text{enc}}$};
+    \node[dim, below=0.05cm of enc] {$192 \to 8192$};
+
+    \node[sparse, right=1.2cm of enc, minimum width=2.5cm] (topk)
+        {ReLU + TopK$(32)$};
+    \node[dim, below=0.05cm of topk] {8192, 32 non-zero};
+
+    \node[box, right=1.2cm of topk, minimum width=2cm] (dec)
+        {$W_{\text{dec}} + \vect{b}_{\text{pre}}$};
+    \node[dim, below=0.05cm of dec] {$8192 \to 192$};
+
+    \node[box, right=1.2cm of dec, minimum width=2cm] (output)
+        {$\hat{\vect{z}}$};
+    \node[dim, below=0.05cm of output] {$d = 192$};
+
+    \draw[arr] (input) -- (center);
+    \draw[arr] (center) -- (enc);
+    \draw[arr] (enc) -- (topk);
+    \draw[arr] (topk) -- (dec);
+    \draw[arr] (dec) -- (output);
+\end{tikzpicture}
+\caption{TopK Sparse Autoencoder architecture. The encoder expands from
+192 to 8192 dimensions, then the TopK operation enforces exactly
+$k = 32$ non-zero activations. The decoder is a simple linear map back to
+192 dimensions.}
+\label{fig:sae}
+\end{figure}
+
+\subsection{Why TopK Instead of L1 Regularisation?}
+
+Traditional sparse autoencoders add an L1 penalty $\lambda \|\vect{h}\|_1$
+to the loss function. This encourages sparsity but does not guarantee it:
+the number of active neurons varies per input and depends on the
+penalty coefficient $\lambda$, which requires careful tuning.
+
+TopK SAEs enforce sparsity directly by construction:
+\begin{itemize}[leftmargin=*]
+    \item Exactly $k = 32$ neurons are active per input, guaranteed.
+    \item No $\lambda$ tuning is needed.
+    \item Analysis is consistent: every frame has exactly 32 active concepts
+          to examine.
+\end{itemize}
+
+\subsection{Training Objective}
+
+The SAE is trained with two loss terms:
+
+\begin{equation}
+    \mathcal{L}_{\text{SAE}} = \underbrace{\|\vect{z} - \hat{\vect{z}}\|^2}_{
+    \text{Reconstruction loss } \mathcal{L}_{\text{rec}}}
+    + \lambda_{\text{aux}} \underbrace{\mathcal{L}_{\text{aux}}}_{
+    \text{Ghost gradient loss}}
+    \label{eq:sae-loss}
+\end{equation}
+
+The \textbf{reconstruction loss} ensures the SAE faithfully preserves the
+policy's information. The \textbf{ghost gradient loss} addresses the dead
+neuron problem, explained next.
+
+\subsection{The Dead Neuron Problem and Ghost Gradients}
+
+A common failure mode in sparse autoencoders is \textbf{dead neurons} ---
+neurons that never activate and therefore never receive gradients to update
+their weights. Once a neuron ``dies,'' it stays dead forever under normal
+training because $\ReLU(x) = 0$ for $x \leq 0$ produces zero gradient.
+
+The ghost gradient mechanism \cite{rajamanoharan2024improving} solves this by
+giving dead neurons a synthetic gradient signal. The idea is:
+
+\begin{enumerate}[leftmargin=*]
+    \item Compute the \emph{reconstruction residual}:
+          $\vect{r} = \vect{z} - \hat{\vect{z}}$.
+    \item Route this residual through the dead neurons using
+          $\exp(\cdot)$ instead of $\ReLU(\cdot)$ (which always produces a
+          positive value and a non-zero gradient):
+    \begin{equation}
+        \mathcal{L}_{\text{aux}} = \left\|
+        \exp(\vect{h}_{\text{pre}}^{\text{dead}}) - \vect{r}
+        \right\|^2
+    \end{equation}
+    \item This loss provides gradients that push dead neurons toward being
+          useful for reducing the reconstruction error.
+\end{enumerate}
+
+\begin{intuition}
+Imagine 8192 workers, each responsible for describing one aspect of the
+scene. After training, some workers become lazy and stop contributing (dead
+neurons). The ghost gradient is like a manager who notices idle workers and
+assigns them the remaining unfinished work (reconstruction residual), gently
+nudging them back into productivity.
+\end{intuition}
+
+Additionally, if more than a target fraction of neurons remain dead after
+ghost gradients, their weights are explicitly \textbf{reinitialised}: the
+dead neuron's encoder and decoder weights are replaced with directions
+drawn from the current reconstruction residuals plus small noise.
+
+\subsection{Decoder Normalisation}
+
+After each optimiser step, the decoder columns are normalised to unit length:
+\begin{equation}
+    \vect{d}_j \gets \frac{\vect{d}_j}{\|\vect{d}_j\|}
+    \quad \text{for each dictionary element } j
+    \label{eq:dec-norm}
+\end{equation}
+
+This prevents the decoder from ``cheating'' by scaling down its weights
+while scaling up the encoder, which would trivially reduce sparsity without
+improving the decomposition quality.
+
+\subsection{Interpretation of the Decomposition}
+
+After training, the reconstruction (Eq.~\ref{eq:sae-decode}) can be written
+as a sum of concept vectors:
+\begin{equation}
+    \hat{\vect{z}} = \vect{b}_{\text{pre}} + \sum_{j \in \mathcal{A}_t}
+    h_j \, \vect{d}_j
+    \label{eq:decomposition}
+\end{equation}
+where $\mathcal{A}_t = \{j : h_j > 0\}$ is the set of $k = 32$ active
+neurons and $\vect{d}_j$ is the $j$-th column of $W_{\text{dec}}$ (a
+``concept direction'' in feature space). Each active neuron contributes its
+concept direction $\vect{d}_j$ scaled by its activation strength $h_j$.
+
+This decomposition is the key to interpretation: each term
+$h_j \vect{d}_j$ represents one concept, and the activation $h_j$ tells us
+how strongly that concept is present in the current observation.
+
+\subsubsection*{Connection to the Superposition Model}
+
+Recall that the encoder represents concepts via superposition
+(Eq.~\ref{eq:superposition}):
+$\vect{z} = \sum_{i=1}^{F} \alpha_i \vect{f}_i$.
+The SAE decomposition (Eq.~\ref{eq:decomposition}) takes the form
+$\hat{\vect{z}} \approx \sum_{j} h_j \vect{d}_j$.
+If the SAE has successfully recovered the true concepts, then there exists a
+(partial) correspondence between dictionary elements and true features:
+\begin{equation}
+    \vect{d}_{\pi(i)} \approx \vect{f}_i,
+    \quad h_{\pi(i),t} \approx \alpha_{i,t}
+    \label{eq:correspondence}
+\end{equation}
+for some mapping $\pi$. That is, dictionary element $\pi(i)$ has learned to
+point in the same direction as true concept $i$, and its activation tracks
+the true concept's strength. This is what monosemanticity means formally:
+each dictionary element corresponds to one and only one true feature.
+
+The quality of this correspondence can be measured empirically. If neuron $j$
+is truly monosemantic for a concept associated with state dimension $d$
+(e.g., ``gripper aperture''), then the Pearson correlation $r_{j,d}$
+between $h_{j,t}$ and the known signal $x_{d,t}$ should be high ($|r| >
+0.5$), while correlations with all other dimensions should be low
+($|r| < 0.1$). In IPT, the auto-labelling step
+(Section~\ref{sec:thinking}) tests exactly this prediction, and we
+typically observe that the top 200 neurons each show a dominant single
+correlation --- confirming that the SAE has successfully disentangled
+the superposed representation.
+
+\subsection{SAE Training Hyperparameters}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+\midrule
+Input dimension           & $d_{\text{in}}$      & 192 (or 128) \\
+Hidden (dictionary) dim   & $d_{\text{hidden}}$  & 8192 \\
+Active neurons (TopK)     & $k$                  & 32 \\
+Ghost gradient weight     & $\lambda_{\text{aux}}$  & 0.03 \\
+Dead neuron threshold     & ---                  & 10{,}000 steps \\
+Learning rate             & $\eta$               & $2 \times 10^{-4}$ \\
+Batch size                & $B$                  & 2048 \\
+Training epochs           & ---                  & 200 \\
+Gradient clipping         & ---                  & $\text{max\_norm} = 1.0$ \\
+\bottomrule
+\end{tabular}
+\caption{SAE training hyperparameters.}
+\label{tab:sae-hyperparams}
+\end{table}
+
+\subsection{Activation Extraction}
+
+Before the SAE can be trained, the policy encoder's activations must be
+collected. The frozen encoder is run over the entire zarr dataset:
+
+\begin{enumerate}[leftmargin=*]
+    \item For each frame $t$ in the dataset, form the observation dict
+          $(\mathcal{P}_t, \vect{s}_t)$.
+    \item Pass it through the frozen encoder to obtain
+          $\vect{z}_t \in \R^{d}$.
+    \item Stack all $N$ vectors into a matrix
+          $H = [\vect{z}_1; \ldots; \vect{z}_N] \in \R^{N \times d}$.
+    \item Save $H$ as a NumPy file.
+\end{enumerate}
+
+This matrix $H$ is the training dataset for the SAE. The SAE never sees
+the raw point clouds or actions --- it only operates on the encoder's feature
+vectors.
+
+
+% =============================================================================
+\section{Thinking Profile Extraction and Neuron Labelling}
+\label{sec:thinking}
+% =============================================================================
+
+Once the SAE is trained, we can decode what each of its 8192 neurons
+responds to and thereby understand the policy's decision-making at each
+timestep.
+
+\subsection{Step 1: Compute Per-Neuron Statistics}
+
+For each SAE neuron $j$ ($j = 1, \ldots, 8192$), we compute the following
+over the entire dataset:
+
+\begin{description}[leftmargin=2em]
+    \item[\textbf{Firing rate}]:
+    The fraction of frames where neuron $j$ is active ($h_j > 0$):
+    \begin{equation}
+        \text{FR}_j = \frac{1}{N} \sum_{t=1}^{N}
+        \mathbb{1}[h_{j,t} > 0]
+    \end{equation}
+
+    \item[\textbf{Mean activation}]:
+    Average activation when the neuron is active:
+    \begin{equation}
+        \bar{h}_j = \frac{\sum_{t: h_{j,t} > 0} h_{j,t}}{
+        \sum_{t} \mathbb{1}[h_{j,t} > 0]}
+    \end{equation}
+
+    \item[\textbf{Temporal centroid}]:
+    The average normalised time at which the neuron fires, indicating
+    \emph{when} during the task the neuron is most important:
+    \begin{equation}
+        c_j = \frac{1}{|\mathcal{F}_j|} \sum_{t \in \mathcal{F}_j}
+        \frac{t}{T}
+        \label{eq:centroid}
+    \end{equation}
+    where $\mathcal{F}_j = \{t : h_{j,t} > 0\}$ is the set of frames
+    where neuron $j$ fires and $T$ is the episode length. A centroid of
+    $c_j \approx 0.2$ means the neuron mostly fires in the early phase;
+    $c_j \approx 0.8$ means it fires late.
+
+    \item[\textbf{Temporal spread}]:
+    The standard deviation of firing times, measuring how temporally
+    focused the neuron is:
+    \begin{equation}
+        \sigma_j = \sqrt{\frac{1}{|\mathcal{F}_j|} \sum_{t \in \mathcal{F}_j}
+        \left(\frac{t}{T} - c_j\right)^2}
+    \end{equation}
+    Low spread indicates a phase-specific neuron; high spread indicates a
+    neuron active throughout the trajectory.
+\end{description}
+
+\subsection{Step 2: Correlation with State and Action Signals}
+
+To determine \emph{what} each neuron responds to, we compute Pearson
+correlations between each neuron's activation time-series and every
+state/action dimension:
+\begin{equation}
+    r_{j,d} = \frac{\sum_{t=1}^{N} (h_{j,t} - \bar{h}_j)(x_{d,t} - \bar{x}_d)}{
+    \sqrt{\sum_{t} (h_{j,t} - \bar{h}_j)^2}
+    \sqrt{\sum_{t} (x_{d,t} - \bar{x}_d)^2}}
+    \label{eq:pearson}
+\end{equation}
+where $x_{d,t}$ is the $d$-th dimension of the state or action vector at
+time $t$.
+
+For example, if neuron 42 has $r_{42,\text{dz}} = 0.78$, it means that
+neuron 42 activates strongly when the robot's vertical velocity ($dz$) is
+high --- i.e., it responds to ``arm moving upward.''
+
+\subsection{Step 3: Phase Discovery}
+
+The trajectory is segmented into \textbf{behavioural phases} by clustering
+the temporal centroids of all active neurons using 1D K-means:
+
+\begin{enumerate}[leftmargin=*]
+    \item Collect the centroids $\{c_j\}$ of all neurons with
+          $\text{FR}_j > 0.01$ (firing rate above 1\%).
+    \item Apply 1D K-means with $K$ clusters
+          ($K$ chosen automatically in the range $[3, 8]$ via gap analysis).
+    \item Each cluster defines a phase: e.g.\ ``approach'' ($0\%$--$25\%$),
+          ``grasp'' ($25\%$--$45\%$), ``manipulate'' ($45\%$--$80\%$),
+          ``release'' ($80\%$--$100\%$).
+    \item Name each phase using the dominant correlations of its
+          constituent neurons.
+\end{enumerate}
+
+\begin{intuition}
+The phase discovery algorithm asks: ``When do groups of neurons tend to fire
+together?'' If many neurons have temporal centroids around $30\%$ of the
+trajectory, that suggests a coherent task phase occurring at that time
+(e.g., approaching the target). The clustering algorithm finds these
+natural groupings automatically.
+\end{intuition}
+
+\subsection{Step 4: Trajectory-Level Activation Profile}
+
+For analysis and monitoring purposes, we also compute a binned activation
+profile for each neuron. The trajectory is divided into 100 equal temporal
+bins (each representing 1\% of the trajectory), and the average activation
+of each neuron within each bin is recorded:
+
+\begin{equation}
+    \text{profile}_j[b] = \frac{\sum_{t \in \text{bin}(b)} h_{j,t}}{
+    |\text{bin}(b)|}
+    \label{eq:profile}
+\end{equation}
+
+This produces a $d_{\text{hidden}} \times 100$ matrix (the ``golden
+pattern'') that captures the typical temporal signature of the policy.
+
+\subsection{Step 5: Automatic Neuron Labelling}
+
+Each neuron is automatically assigned a human-readable label based on
+four criteria:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Geometric heuristics}: If the neuron's correlation with
+          end-effector height exceeds $|r| > 0.35$, label it as
+          \texttt{eef\_high} or \texttt{eef\_low}. Similarly for gripper
+          aperture (\texttt{gripper\_open} / \texttt{gripper\_closed}).
+
+    \item \textbf{Temporal profile}: Classify the neuron's firing pattern
+          as one of:
+    \begin{itemize}[leftmargin=2em]
+        \item \texttt{onset} --- fires mainly in the first 20\%
+        \item \texttt{offset} --- fires mainly in the last 20\%
+        \item \texttt{sustained} --- fires throughout
+        \item \texttt{transient} --- brief burst mid-episode
+        \item \texttt{sparse} --- rarely fires
+    \end{itemize}
+
+    \item \textbf{State correlation}: The state dimension with highest
+          $|r_{j,d}|$ provides the primary label
+          (e.g., \texttt{hand\_z$\uparrow$}).
+
+    \item \textbf{Action coupling}: If strongly correlated with an action
+          dimension, add a ``drives\_X'' label
+          (e.g., \texttt{drives\_gripper\_cmd}).
+\end{enumerate}
+
+These are combined into a composite label, for example:\\
+\texttt{eef\_high | sustained | hand\_z$\uparrow$ | drives\_dz}\\
+with a confidence score (\texttt{high} if $\geq 2$ criteria agree,
+else \texttt{medium}).
+
+
+% =============================================================================
+\section{Thinking Visualisation}
+\label{sec:visualization}
+% =============================================================================
+
+The final stage renders a diagnostic video that shows the policy's
+``thinking'' frame by frame. For each timestep $t$, the SAE decomposes
+the encoder feature $\vect{z}_t$ into 32 active concepts, and these are
+displayed alongside the point cloud and camera views.
+
+\subsection{Neural Voting: Translating Activations to Language}
+
+The key mechanism that converts raw SAE activations into human-readable
+descriptions is \textbf{neural voting}. For each frame $t$:
+
+\begin{enumerate}[leftmargin=*]
+    \item The SAE encodes $\vect{z}_t$ to a sparse latent
+          $\vect{h}_t \in \R^{8192}$ with 32 non-zero entries.
+
+    \item For each action/state dimension $d$, a \emph{vote} is computed by
+          weighting the pre-computed Pearson correlations $r_{j,d}$
+          (Eq.~\ref{eq:pearson}) by the current activations:
+    \begin{equation}
+        \text{vote}_d(t) = \sum_{j=1}^{8192} h_{j,t} \cdot r_{j,d}
+        \label{eq:neural-voting}
+    \end{equation}
+
+    \item The dimensions with the largest $|\text{vote}_d(t)|$ are
+          selected, and each is mapped to a human-readable label using a
+          lookup table. For example:
+    \begin{itemize}[leftmargin=2em]
+        \item $\text{vote}_{\text{dx}} > 0 \Rightarrow$ ``Moving right/forward''
+        \item $\text{vote}_{\text{dz}} < 0 \Rightarrow$ ``Lowering arm''
+        \item $\text{vote}_{\text{gripper}} > 0 \Rightarrow$ ``Closing gripper''
+    \end{itemize}
+
+    \item Duplicate labels within the same category are removed, and the
+          top labels are concatenated into a narration string.
+\end{enumerate}
+
+\begin{intuition}
+Neural voting is like a parliament. Each active SAE neuron is a member of
+parliament, and it ``votes'' on what the robot should do. A neuron that
+correlates with upward motion ($r_{\text{dz}} = +0.7$) and is strongly active
+($h = 2.5$) casts a strong vote for ``raise arm.'' The tallied votes across
+all 32 active neurons produce the consensus description of what the policy is
+thinking.
+\end{intuition}
+
+\subsection{Video Layout}
+
+Each frame of the diagnostic video contains five panels:
+
+\begin{description}[leftmargin=2em]
+    \item[\textbf{Panel 1 --- Camera View:}]
+        The raw RGB image from the top-down or side camera, showing the
+        physical scene.
+
+    \item[\textbf{Panel 2 --- Point Cloud Projection:}]
+        The 3D point cloud projected onto the X-Z plane (front view),
+        showing horizontal position vs.\ arm height. A star marker
+        $\bigstar$ indicates the end-effector position. This view reveals
+        vertical dynamics that are invisible from the top-down camera.
+
+    \item[\textbf{Panel 3 --- Feature Activation Bars:}]
+        Horizontal bars for the top 32 SAE features, sorted by temporal
+        centroid (early-firing features on top, late-firing at bottom).
+        Bar length represents activation strength. Colour encodes strength:
+        \textcolor{highlight}{red} = strong, orange = moderate,
+        blue = weak.
+
+    \item[\textbf{Panel 4 --- Thinking Narration:}]
+        A text box showing:
+        \begin{itemize}
+            \item The neural voting consensus
+                  (e.g., ``Moving toward target | Raising arm | Closing gripper'')
+            \item The current task phase
+                  (e.g., ``Phase: approach (20--50\%)'')
+            \item The top individual feature labels with their activations
+        \end{itemize}
+
+    \item[\textbf{Panel 5 --- Timeline Heatmap:}]
+        A 2D heatmap showing all 32 features over the full trajectory
+        (columns = frames, rows = features, colour = activation intensity).
+        A vertical white cursor marks the current timestep. Phase boundaries
+        are shaded.
+\end{description}
+
+
+% =============================================================================
+\section{SAE-Integrated Policy Fine-Tuning}
+\label{sec:finetuning}
+% =============================================================================
+
+The analysis pipeline described so far treats the SAE as a \emph{post-hoc}
+probe: it decomposes the frozen encoder's representations without modifying
+the policy. IPT also supports a \textbf{Stage 2 fine-tuning} mode where the
+SAE is inserted \emph{into} the policy's forward pass, enabling two powerful
+capabilities:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Causal interventions}: Manually activate, suppress, or
+          override specific SAE neurons to test their causal effect on the
+          policy's actions.
+    \item \textbf{Joint adaptation}: The UNet learns to work with
+          SAE-reconstructed features rather than raw encoder features,
+          maintaining (or even improving) task performance.
+\end{enumerate}
+
+\subsection{Architecture After Integration}
+
+The SAE is inserted between the observation encoder and the UNet:
+\begin{equation}
+    \underbrace{\text{PointCloud}, \vect{s}}_{\text{Observation}}
+    \xrightarrow{\text{Encoder}} \vect{z}
+    \xrightarrow{\text{SAE}} \hat{\vect{z}}, \vect{h}
+    \xrightarrow{\text{UNet}} \vect{a}
+\end{equation}
+
+The encoder is \textbf{frozen} during Stage 2 to prevent the distribution of
+$\vect{z}$ from shifting (which would invalidate the SAE's training). Only
+the SAE and UNet parameters are updated.
+
+\subsection{Training Objective}
+
+The joint fine-tuning loss combines the flow matching objective with SAE
+reconstruction and regularisation:
+\begin{equation}
+    \mathcal{L}_{\text{total}} = \mathcal{L}_{\text{CFM}}
+    + \lambda_{\text{rec}} \mathcal{L}_{\text{rec}}
+    + \lambda_{\text{aux}} \mathcal{L}_{\text{aux}}
+    \label{eq:stage2-loss}
+\end{equation}
+where:
+\begin{itemize}[leftmargin=*]
+    \item $\mathcal{L}_{\text{CFM}}$ is the conditional flow matching loss
+          (Eq.~\ref{eq:cfm-loss}), now computed using SAE-reconstructed
+          features $\hat{\vect{z}}$ instead of raw $\vect{z}$.
+    \item $\mathcal{L}_{\text{rec}} = \|\vect{z} - \hat{\vect{z}}\|^2$
+          ensures the SAE maintains high reconstruction fidelity.
+    \item $\mathcal{L}_{\text{aux}}$ is the ghost gradient loss for
+          preventing dead neurons.
+\end{itemize}
+
+\subsection{Differential Learning Rates}
+
+Different parts of the model are updated at different rates:
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Component} & \textbf{Learning rate} & \textbf{Rationale} \\
+\midrule
+Encoder     & $0$ (frozen)           & Prevent feature drift \\
+SAE         & $5 \times 10^{-4}$     & Fast adaptation (5$\times$ base) \\
+UNet        & $1 \times 10^{-4}$     & Stable action prediction \\
+\bottomrule
+\end{tabular}
+\caption{Learning rates during Stage 2 fine-tuning.}
+\end{table}
+
+\subsection{Causal Steering}
+
+After Stage 2, individual SAE neurons can be manipulated to test hypotheses
+about the policy's behaviour. The SAE's \texttt{steer()} function accepts a
+mask $\vect{m} \in (\R \cup \{\text{NaN}\})^{8192}$:
+
+\begin{equation}
+    h_j^{\text{steered}} = \begin{cases}
+        h_j & \text{if } m_j = \text{NaN} \text{ (keep original)} \\
+        0   & \text{if } m_j = 0 \text{ (suppress neuron)} \\
+        m_j & \text{otherwise (override to value } m_j\text{)}
+    \end{cases}
+\end{equation}
+
+This enables experiments like:
+\begin{itemize}[leftmargin=*]
+    \item Suppress neuron 42 (``gripper closing'') and observe whether the
+          robot fails to grasp the object.
+    \item Override neuron 17 (``arm height'') to a high value and observe
+          whether the arm raises.
+    \item If the causal effect matches the correlation-based label, the label
+          is marked as \texttt{verified\_causal = True}.
+\end{itemize}
+
+
+% =============================================================================
+\section{Policy Health Monitoring}
+\label{sec:health}
+% =============================================================================
+
+Beyond interpretation, the SAE decomposition enables real-time policy health
+monitoring. The key idea is to compare the policy's current SAE activations
+against a ``golden pattern'' derived from successful demonstrations.
+
+\subsection{Building the Golden Pattern}
+
+From all training demonstrations, the SAE activation profile
+(Eq.~\ref{eq:profile}) is computed for each neuron across 100 temporal bins.
+The mean and standard deviation across episodes define the expected
+activation envelope:
+
+\begin{equation}
+    \mu_j[b] = \frac{1}{M} \sum_{m=1}^{M} \text{profile}_j^{(m)}[b],
+    \quad
+    \sigma_j[b] = \text{std}_m\!\left(\text{profile}_j^{(m)}[b]\right)
+\end{equation}
+
+where $M$ is the number of demonstration episodes.
+
+\subsection{Anomaly Detection}
+
+During a test rollout, the actual activation of each neuron is compared to
+the golden pattern. An \textbf{anomaly score} measures how many standard
+deviations the actual activation deviates from the expected value:
+\begin{equation}
+    \text{anomaly}_{j,b} = \frac{|h_{j,b}^{\text{test}} - \mu_j[b]|}{
+    \sigma_j[b] + \epsilon}
+    \label{eq:anomaly}
+\end{equation}
+
+Deviations exceeding $2\sigma$ are flagged as potential failures. This allows
+early detection of failure modes --- for example, if the ``gripper closing''
+neuron fails to activate during the grasping phase, the monitor can flag the
+issue before the robot drops the object.
+
+\subsection{Phase-Aware Analysis}
+
+The health monitor also performs \textbf{phase-aware analysis}, breaking
+each neuron's role into per-phase segments:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Rising}: activation increases within the phase
+          (neuron is becoming relevant).
+    \item \textbf{Sustained}: activation remains high throughout
+          (neuron tracks a persistent condition).
+    \item \textbf{Falling}: activation decreases (neuron's role is ending).
+    \item \textbf{Silent}: neuron is inactive in this phase.
+\end{itemize}
+
+Neurons that show \textbf{sharp transitions} between phases
+(silent $\to$ active or active $\to$ silent) are identified as
+\textbf{phase transition neurons} --- they encode the boundaries between
+task stages and are especially informative for understanding task structure.
+
+
+% =============================================================================
+\section{System Architecture Summary}
+\label{sec:summary}
+% =============================================================================
+
+Figure~\ref{fig:full-pipeline} shows the complete IPT pipeline from data
+collection to interpretation. The system is designed as a sequence of
+independent, composable stages, each consuming the output of the previous
+stage.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    stage/.style={rectangle, rounded corners=4pt, draw=accent, fill=accent!8,
+                  minimum width=4.5cm, minimum height=0.8cm, text centered,
+                  font=\small\bfseries},
+    output/.style={rectangle, rounded corners=2pt, draw=gray!60, fill=gray!8,
+                   minimum width=3cm, minimum height=0.5cm, text centered,
+                   font=\scriptsize\ttfamily},
+    arr/.style={-{Stealth[length=5pt]}, thick, color=accent!70},
+]
+    \node[stage] (s0) {Stage 0: Demo Collection};
+    \node[output, right=1cm of s0] (o0) {demos.hdf5};
+
+    \node[stage, below=0.6cm of s0] (s1) {Stage 1: Zarr Conversion};
+    \node[output, right=1cm of s1] (o1) {task.zarr};
+
+    \node[stage, below=0.6cm of s1] (s2) {Stage 2: Policy Training (CFM)};
+    \node[output, right=1cm of s2] (o2) {policy.ckpt};
+
+    \node[stage, below=0.6cm of s2] (s3) {Stage 3: Activation Extraction};
+    \node[output, right=1cm of s3] (o3) {activations.npy};
+
+    \node[stage, below=0.6cm of s3] (s4) {Stage 4: SAE Training};
+    \node[output, right=1cm of s4] (o4) {sae\_best.pt};
+
+    \node[stage, below=0.6cm of s4] (s5) {Stage 5: Thinking Extraction};
+    \node[output, right=1cm of s5] (o5) {thinking\_profile.json};
+
+    \node[stage, below=0.6cm of s5] (s6) {Stage 6: Neuron Labelling};
+    \node[output, right=1cm of s6] (o6) {auto\_labels.json};
+
+    \node[stage, below=0.6cm of s6] (s7) {Stage 7: Visualisation};
+    \node[output, right=1cm of s7] (o7) {thinking\_video.mp4};
+
+    \draw[arr] (s0) -- (o0);
+    \draw[arr] (o0.south) |- (s1.east);
+    \draw[arr] (s1) -- (o1);
+    \draw[arr] (o1.south) |- (s2.east);
+    \draw[arr] (s2) -- (o2);
+    \draw[arr] (o2.south) |- (s3.east);
+    \draw[arr] (s3) -- (o3);
+    \draw[arr] (o3.south) |- (s4.east);
+    \draw[arr] (s4) -- (o4);
+    \draw[arr] (o4.south) |- (s5.east);
+    \draw[arr] (s5) -- (o5);
+    \draw[arr] (o5.south) |- (s6.east);
+    \draw[arr] (s6) -- (o6);
+    \draw[arr] (o6.south) |- (s7.east);
+    \draw[arr] (s7) -- (o7);
+\end{tikzpicture}
+\caption{Complete IPT pipeline. Each stage is an independent script that
+reads the output of the previous stage. This modular design allows any
+stage to be re-run independently.}
+\label{fig:full-pipeline}
+\end{figure}
+
+\subsection{Key Design Principles}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Post-hoc interpretation}: The SAE is trained on frozen
+          encoder features, ensuring it analyses the policy as-is without
+          modifying its behaviour.
+
+    \item \textbf{Overcomplete sparse dictionary}: Expanding from 192 to
+          8192 dimensions with $k = 32$ active provides enough capacity for
+          monosemantic decomposition while maintaining interpretability
+          (only 32 concepts to examine per frame).
+
+    \item \textbf{Data-driven labelling}: Neuron labels are derived from
+          statistical correlations with known signal dimensions, not from
+          hand-crafted rules.
+
+    \item \textbf{Neural voting over static labels}: The narration system
+          reflects the \emph{current} activation pattern rather than static
+          per-neuron labels, allowing context-dependent descriptions.
+
+    \item \textbf{Environment-agnostic design}: The pipeline is parameterised
+          by environment configuration (\texttt{env\_config.py}), making it
+          applicable to Sawyer arms, dexterous hands, and dual-arm setups
+          without code changes.
+\end{enumerate}
+
+\subsection{Mathematical Notation Summary}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cl}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$\mathcal{P}_t$         & Point cloud at time $t$ (set of 3D+RGB points) \\
+$\vect{s}_t$            & Robot state vector at time $t$ \\
+$\vect{a}_t$            & Action vector at time $t$ \\
+$\vect{z}_t$            & Encoder feature vector at time $t$ \\
+$\vect{h}_t$            & SAE sparse latent vector at time $t$ \\
+$\hat{\vect{z}}_t$      & SAE-reconstructed feature vector \\
+$W_{\text{enc}}, W_{\text{dec}}$ & SAE encoder/decoder weight matrices \\
+$k$                     & Number of active SAE neurons (32) \\
+$d$                     & Encoder feature dimension (128 or 192) \\
+$d_{\text{hidden}}$     & SAE dictionary size (8192) \\
+$r_{j,d}$               & Pearson correlation between neuron $j$ and signal $d$ \\
+$c_j$                   & Temporal centroid of neuron $j$ \\
+$v_\theta$              & Learned velocity field (flow matching) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of mathematical notation used throughout this report.}
+\end{table}
+
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =============================================================================
+
+IPT demonstrates that the internal representations of robot manipulation
+policies can be made interpretable using Sparse Autoencoders, a technique
+borrowed from language model interpretability. The key insight is that a
+trained policy's feature space, while compact and entangled, can be expanded
+into a high-dimensional sparse dictionary where individual concepts become
+identifiable and their contributions measurable.
+
+The pipeline proceeds through clearly defined stages: collecting expert
+demonstrations, training a flow-matching policy with a PointNet encoder,
+extracting encoder features, training a TopK SAE to decompose these features,
+and finally analysing the decomposition through correlation analysis,
+temporal profiling, and neural voting.
+
+The result is a system that provides frame-by-frame narration of the
+policy's decision-making --- ``raising arm to approach door handle,''
+``closing gripper to grasp'' --- grounded not in heuristics but in
+data-driven statistical analysis of the policy's own learned representations.
+
+This interpretability enables practical benefits: diagnosing failure modes
+(a ``gripper close'' neuron that fails to fire), monitoring policy health
+through deviation from established patterns, and verifying that the policy
+has learned the intended task structure through phase discovery.
+
+
+% =============================================================================
+% REFERENCES
+% =============================================================================
+
+\bibliographystyle{plain}
+\begin{thebibliography}{10}
+
+\bibitem{qi2017pointnet}
+    C.~R.~Qi, H.~Su, K.~Mo, and L.~J.~Guibas.
+    \textit{PointNet: Deep Learning on Point Sets for 3D Classification
+    and Segmentation}.
+    In Proceedings of the IEEE Conference on Computer Vision and Pattern
+    Recognition (CVPR), 2017.
+
+\bibitem{lipman2022flow}
+    Y.~Lipman, R.~T.~Q.~Chen, H.~Ben-Hamu, M.~Nickel, and M.~Le.
+    \textit{Flow Matching for Generative Modeling}.
+    In International Conference on Learning Representations (ICLR), 2023.
+
+\bibitem{elhage2022superposition}
+    N.~Elhage, T.~Hume, C.~Olsson, \emph{et al.}
+    \textit{Toy Models of Superposition}.
+    Transformer Circuits Thread, Anthropic, 2022.
+
+\bibitem{bricken2023monosemanticity}
+    T.~Bricken, A.~Templeton, J.~Batson, \emph{et al.}
+    \textit{Towards Monosemanticity: Decomposing Language Models With
+    Dictionary Learning}.
+    Transformer Circuits Thread, Anthropic, 2023.
+
+\bibitem{rajamanoharan2024improving}
+    S.~Rajamanoharan, A.~Conmy, L.~Smith, \emph{et al.}
+    \textit{Improving Dictionary Learning with Gated Sparse Autoencoders}.
+    arXiv preprint arXiv:2404.16014, 2024.
+
+\bibitem{perez2018film}
+    E.~Perez, F.~Strub, H.~de~Vries, V.~Dumoulin, and A.~Courville.
+    \textit{FiLM: Visual Reasoning with a General Conditioning Layer}.
+    In Proceedings of the AAAI Conference on Artificial Intelligence, 2018.
+
+\bibitem{yu2020metaworld}
+    T.~Yu, D.~Quillen, Z.~He, \emph{et al.}
+    \textit{Meta-World: A Benchmark and Evaluation for Multi-Task and
+    Meta Reinforcement Learning}.
+    In Conference on Robot Learning (CoRL), 2020.
+
+\bibitem{wang2022vrl3}
+    C.~Wang, L.~Fan, J.~Sun, \emph{et al.}
+    \textit{VRL3: A Data-Driven Framework for Visual Deep Reinforcement
+    Learning}.
+    In Advances in Neural Information Processing Systems (NeurIPS), 2022.
+
+\bibitem{chi2023diffusion}
+    C.~Chi, S.~Feng, Y.~Du, \emph{et al.}
+    \textit{Diffusion Policy: Visuomotor Policy Learning via Action
+    Diffusion}.
+    In Robotics: Science and Systems (RSS), 2023.
+
+\bibitem{gao2024scaling}
+    L.~Gao, T.~D.~la~Tour, H.~Tillman, \emph{et al.}
+    \textit{Scaling and Evaluating Sparse Autoencoders}.
+    arXiv preprint arXiv:2406.04093, 2024.
+
+\bibitem{candes2006robust}
+    E.~J.~Cand\`{e}s, J.~Romberg, and T.~Tao.
+    \textit{Robust Uncertainty Principles: Exact Signal Recovery from
+    Highly Incomplete Frequency Information}.
+    IEEE Transactions on Information Theory, 52(2):489--509, 2006.
+
+\end{thebibliography}
+
+
+% =============================================================================
+% APPENDIX
+% =============================================================================
+\appendix
+\newpage
+
+\section{Environment Configuration Details}
+\label{app:envconfig}
+
+\subsection{MetaWorld (Sawyer Arm)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{clcl}
+\toprule
+\textbf{Index} & \textbf{State} & \textbf{Index} & \textbf{Action} \\
+\midrule
+0 & hand\_x (end-effector X) & 0 & $\Delta x$ (X velocity) \\
+1 & hand\_y (end-effector Y) & 1 & $\Delta y$ (Y velocity) \\
+2 & hand\_z (end-effector Z) & 2 & $\Delta z$ (Z velocity) \\
+3 & gripper aperture          & 3 & gripper command \\
+\bottomrule
+\end{tabular}
+\caption{MetaWorld state and action dimensions.}
+\end{table}
+
+\subsection{Adroit (Shadow Hand)}
+
+The Adroit hand has 24 joint angles as state and 24 joint torques as actions.
+The joint indices map to the anatomical joints of the Shadow Hand: wrist
+(2 DoF), thumb (4 DoF), index finger (4 DoF), middle finger (4 DoF),
+ring finger (4 DoF), and little finger (4 DoF), plus forearm rotation (2 DoF).
+
+\subsection{Robosuite (Franka Panda)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{clcl}
+\toprule
+\textbf{Index} & \textbf{State} & \textbf{Index} & \textbf{Action} \\
+\midrule
+0--6 & 7 joint angles                & 0 & $\Delta x$ \\
+7--9 & end-effector position (XYZ)   & 1 & $\Delta y$ \\
+10--18 & rotation matrix (flattened)  & 2 & $\Delta z$ \\
+19 & left gripper                     & 3 & $\Delta$roll \\
+20 & right gripper                    & 4 & $\Delta$pitch \\
+   &                                  & 5 & $\Delta$yaw \\
+   &                                  & 6 & gripper command \\
+\bottomrule
+\end{tabular}
+\caption{Robosuite state (21D) and action (7D) dimensions.}
+\end{table}
+
+
+\section{Glossary}
+\label{app:glossary}
+
+\begin{description}[leftmargin=2em, style=nextline]
+    \item[\textbf{Activation}]
+        The numerical output of a neuron for a given input. In the SAE
+        context, corresponds to how strongly a concept is present.
+
+    \item[\textbf{Dead neuron}]
+        An SAE neuron that never activates (always outputs zero), and
+        therefore receives no gradient during training.
+
+    \item[\textbf{Feature vector}]
+        The intermediate representation $\vect{z}$ produced by the
+        policy's observation encoder --- a compact summary of the current
+        scene.
+
+    \item[\textbf{Firing rate}]
+        The fraction of inputs for which a neuron produces a non-zero
+        output.
+
+    \item[\textbf{Flow matching}]
+        A generative modelling technique that learns to transform noise
+        into data by learning a velocity field.
+
+    \item[\textbf{Ghost gradient}]
+        An auxiliary loss that provides gradient signal to dead neurons
+        by routing reconstruction residuals through them.
+
+    \item[\textbf{Monosemantic}]
+        A neuron that responds to a single, interpretable concept (as
+        opposed to polysemantic neurons that respond to multiple
+        concepts).
+
+    \item[\textbf{Neural voting}]
+        A method for converting SAE activations to natural language by
+        computing weighted sums of pre-computed correlations.
+
+    \item[\textbf{Overcomplete}]
+        A representation where the number of dimensions exceeds the
+        input dimension ($d_{\text{hidden}} \gg d_{\text{in}}$).
+
+    \item[\textbf{Point cloud}]
+        A set of 3D points (with optional colour) representing the
+        surfaces visible from a camera.
+
+    \item[\textbf{PointNet}]
+        A neural network architecture designed to process unordered
+        point sets using per-point MLPs and symmetric aggregation.
+
+    \item[\textbf{Polysemantic}]
+        A neuron that responds to multiple unrelated concepts due to
+        superposition.
+
+    \item[\textbf{Sparse Autoencoder (SAE)}]
+        An autoencoder with a sparsity constraint that produces a
+        high-dimensional representation with few active neurons.
+
+    \item[\textbf{Superposition}]
+        The phenomenon where neural networks encode more concepts than
+        they have neurons by representing concepts as overlapping
+        directions in activation space.
+
+    \item[\textbf{Temporal centroid}]
+        The average normalised time at which a neuron fires, indicating
+        when during the task the neuron is most relevant.
+
+    \item[\textbf{TopK}]
+        A sparsity mechanism that keeps only the $k$ largest activations
+        and sets all others to zero.
+
+    \item[\textbf{UNet}]
+        An encoder-decoder architecture with skip connections,
+        used here as the backbone for the flow matching velocity field.
+
+    \item[\textbf{Zarr}]
+        A chunked, compressed array storage format for efficient
+        random access to large numerical datasets.
+\end{description}
+
+
+\end{document}

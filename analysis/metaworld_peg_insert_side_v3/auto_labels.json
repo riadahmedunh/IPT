@@ -1,0 +1,3919 @@
+{
+  "metadata": {
+    "n_neurons_labelled": 200,
+    "d_hidden": 8192,
+    "k": 32,
+    "n_frames": 3061,
+    "note": "auto_label is generated automatically from state correlations, temporal profiles, and geometric heuristics. Set 'human_label' to override for any neuron you inspect manually."
+  },
+  "label_dict": {
+    "4858": "gripper_open | onset | positive_gripper | drives_gripper_cmd",
+    "5435": "negative_gripper | drives_gripper_cmd",
+    "4832": "negative_hand_y | drives_dx",
+    "1480": "eef_low | negative_hand_z | drives_gripper_cmd",
+    "5258": "gripper_closed | negative_gripper | drives_gripper_cmd",
+    "4542": "positive_hand_x | drives_dz",
+    "2144": "eef_high | positive_hand_z | drives_gripper_cmd",
+    "2475": "gripper_closed | negative_hand_x | drives_dx",
+    "833": "gripper_closed | negative_gripper | drives_gripper_cmd",
+    "6645": "gripper_closed | offset | negative_hand_y | drives_dx",
+    "6489": "negative_hand_x | drives_gripper_cmd",
+    "7795": "eef_high | positive_hand_z | drives_dz",
+    "4714": "eef_low | negative_hand_z | drives_gripper_cmd",
+    "4063": "gripper_closed | offset | negative_hand_y | drives_dx",
+    "5412": "eef_high | onset | positive_gripper | drives_gripper_cmd",
+    "6548": "unlabelled",
+    "7707": "eef_low | negative_hand_z | drives_gripper_cmd",
+    "6302": "gripper_open | positive_gripper",
+    "6057": "gripper_open | positive_gripper | drives_dz",
+    "2170": "eef_low | negative_hand_z",
+    "1671": "gripper_closed | negative_gripper | drives_dx",
+    "3767": "gripper_closed | offset | negative_hand_y | drives_dx",
+    "6342": "eef_low | negative_hand_z",
+    "4931": "eef_low | negative_hand_z",
+    "165": "unlabelled",
+    "7928": "positive_hand_y",
+    "6753": "eef_high | onset | negative_episode_phase | drives_gripper_cmd",
+    "1058": "eef_high | positive_hand_z | drives_dz",
+    "4551": "eef_low | positive_hand_x",
+    "919": "gripper_closed | negative_hand_x | drives_dx",
+    "7499": "positive_hand_x",
+    "7050": "eef_low | positive_hand_x",
+    "5532": "unlabelled",
+    "4430": "eef_low | negative_hand_z",
+    "1666": "gripper_open | onset | negative_episode_phase",
+    "412": "negative_hand_x",
+    "5626": "drives_dz",
+    "1275": "positive_hand_x",
+    "1896": "eef_high | positive_hand_z | drives_gripper_cmd",
+    "4818": "offset | negative_hand_y | drives_dx",
+    "1998": "negative_hand_y | drives_dx",
+    "6399": "eef_low",
+    "1336": "negative_hand_y | drives_dx",
+    "6762": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+    "7645": "unlabelled",
+    "4435": "offset | negative_hand_y | drives_dx",
+    "459": "gripper_open",
+    "5138": "eef_high | positive_hand_z | drives_dz",
+    "1612": "gripper_closed",
+    "2143": "eef_high | positive_hand_z | drives_dz",
+    "2932": "gripper_closed | offset | negative_hand_y | drives_dx",
+    "4345": "gripper_open | positive_hand_x | drives_dz",
+    "7713": "gripper_open | onset",
+    "8159": "negative_hand_y",
+    "806": "gripper_open",
+    "1493": "eef_low | negative_hand_z",
+    "15": "gripper_open | positive_hand_x | drives_dz",
+    "3524": "eef_low | drives_dy",
+    "7517": "unlabelled",
+    "5266": "eef_high | positive_hand_x | drives_dz",
+    "729": "gripper_closed | negative_hand_x",
+    "2829": "eef_high | onset | positive_hand_z | drives_dz",
+    "3052": "unlabelled",
+    "3705": "eef_high | onset | positive_gripper | drives_gripper_cmd",
+    "2917": "eef_high | onset | negative_episode_phase | drives_gripper_cmd",
+    "2444": "gripper_closed | negative_hand_x",
+    "1510": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+    "49": "unlabelled",
+    "2782": "eef_high | drives_gripper_cmd",
+    "4508": "unlabelled",
+    "7092": "eef_low",
+    "874": "gripper_closed | offset | negative_hand_y",
+    "4972": "unlabelled",
+    "943": "eef_high | drives_gripper_cmd",
+    "3799": "unlabelled",
+    "5387": "eef_low",
+    "55": "unlabelled",
+    "5649": "unlabelled",
+    "2119": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+    "897": "gripper_closed",
+    "3170": "gripper_closed | offset",
+    "5686": "gripper_closed | negative_hand_x",
+    "623": "gripper_closed | offset | negative_hand_y",
+    "3124": "eef_low",
+    "4191": "offset | negative_hand_y",
+    "8088": "gripper_open",
+    "989": "gripper_closed",
+    "8184": "gripper_closed",
+    "6868": "eef_low",
+    "38": "unlabelled",
+    "1743": "gripper_open",
+    "7954": "gripper_closed",
+    "286": "eef_low",
+    "3628": "gripper_closed",
+    "4149": "unlabelled",
+    "1034": "offset | negative_hand_y",
+    "2525": "unlabelled",
+    "8041": "gripper_closed",
+    "3032": "unlabelled",
+    "3263": "unlabelled",
+    "1951": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+    "7348": "unlabelled",
+    "1974": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+    "717": "offset | negative_hand_y",
+    "3557": "unlabelled",
+    "5237": "unlabelled",
+    "1011": "eef_high",
+    "3664": "unlabelled",
+    "3010": "unlabelled",
+    "3693": "gripper_closed",
+    "4247": "rare_event",
+    "7183": "gripper_open",
+    "5743": "rare_event",
+    "2061": "rare_event",
+    "8138": "offset | negative_hand_y",
+    "912": "gripper_open",
+    "390": "eef_low | drives_dy",
+    "5540": "gripper_open",
+    "2309": "rare_event",
+    "442": "rare_event",
+    "2935": "rare_event",
+    "5306": "rare_event",
+    "4248": "rare_event",
+    "6950": "eef_high | positive_hand_z | drives_dz",
+    "3375": "eef_high | onset | drives_gripper_cmd",
+    "6913": "rare_event",
+    "3039": "eef_low",
+    "1133": "negative_hand_y",
+    "6576": "gripper_closed",
+    "1873": "rare_event",
+    "3798": "eef_high | drives_dz",
+    "7830": "eef_high",
+    "3698": "gripper_closed | offset | negative_hand_y",
+    "5646": "gripper_closed",
+    "3140": "gripper_open",
+    "6942": "rare_event",
+    "6241": "gripper_closed | offset | negative_hand_y",
+    "5938": "rare_event",
+    "3029": "gripper_open | onset",
+    "5232": "gripper_open | onset",
+    "7719": "rare_event",
+    "2167": "gripper_open | onset",
+    "1500": "gripper_open",
+    "3189": "eef_high",
+    "6490": "eef_low | drives_dy",
+    "5749": "gripper_open",
+    "5195": "gripper_open",
+    "1540": "eef_high | onset | positive_hand_z | drives_dz",
+    "2856": "gripper_closed",
+    "3128": "eef_high | onset",
+    "4558": "rare_event",
+    "1651": "gripper_closed",
+    "2208": "rare_event",
+    "1826": "eef_high | onset | drives_dz",
+    "2031": "rare_event",
+    "6101": "eef_high | onset",
+    "3776": "rare_event",
+    "6193": "gripper_open | onset",
+    "7832": "eef_low",
+    "3512": "rare_event",
+    "3749": "gripper_open | onset",
+    "6347": "rare_event",
+    "5243": "rare_event",
+    "4443": "gripper_open",
+    "5705": "rare_event",
+    "4142": "rare_event",
+    "6059": "rare_event",
+    "3980": "eef_low",
+    "7651": "eef_low",
+    "3618": "rare_event",
+    "5203": "eef_low",
+    "5054": "rare_event",
+    "2682": "rare_event",
+    "1160": "gripper_closed",
+    "2881": "rare_event",
+    "4902": "eef_low",
+    "3694": "eef_high | onset",
+    "6067": "eef_low",
+    "7604": "rare_event",
+    "4801": "gripper_closed",
+    "1695": "eef_low",
+    "5012": "gripper_open",
+    "5274": "eef_low",
+    "2320": "rare_event",
+    "2836": "rare_event",
+    "1747": "rare_event",
+    "2533": "rare_event",
+    "5823": "rare_event",
+    "73": "eef_low",
+    "5678": "gripper_open",
+    "1126": "rare_event",
+    "6733": "gripper_closed",
+    "2301": "gripper_open",
+    "3710": "rare_event",
+    "6483": "rare_event",
+    "1890": "rare_event",
+    "6847": "rare_event",
+    "4666": "rare_event",
+    "8042": "rare_event",
+    "5464": "gripper_open"
+  },
+  "neurons": [
+    {
+      "neuron_id": 4858,
+      "auto_label": "gripper_open | onset | positive_gripper | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.3564,
+      "mean_activation": 0.4366,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": 0.766,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.683,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_z",
+          "r": 0.532,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.698,
+          "direction": "negative"
+        },
+        {
+          "dim": "dx",
+          "r": 0.399,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5435,
+      "auto_label": "negative_gripper | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.3518,
+      "mean_activation": 0.1916,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": -0.434,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": 0.399,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4832,
+      "auto_label": "negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.3362,
+      "mean_activation": 0.4811,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.833,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.563,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.473,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.573,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": 0.316,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1480,
+      "auto_label": "eef_low | negative_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.2914,
+      "mean_activation": 0.2881,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.594,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": 0.36,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5258,
+      "auto_label": "gripper_closed | negative_gripper | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.2894,
+      "mean_activation": 0.2442,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": -0.502,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_z",
+          "r": -0.395,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": 0.379,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4542,
+      "auto_label": "positive_hand_x | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.2872,
+      "mean_activation": 0.3664,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.68,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.363,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.333,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2144,
+      "auto_label": "eef_high | positive_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.2783,
+      "mean_activation": 0.3286,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.766,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.589,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.44,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.702,
+          "direction": "negative"
+        },
+        {
+          "dim": "dz",
+          "r": -0.542,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2475,
+      "auto_label": "gripper_closed | negative_hand_x | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.277,
+      "mean_activation": 0.2227,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": -0.57,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper",
+          "r": -0.483,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.476,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.379,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": 0.347,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 833,
+      "auto_label": "gripper_closed | negative_gripper | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.2623,
+      "mean_activation": 0.2775,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": -0.447,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_z",
+          "r": -0.397,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.383,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": 0.334,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6645,
+      "auto_label": "gripper_closed | offset | negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.2565,
+      "mean_activation": 0.3713,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.783,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.568,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.466,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.518,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": 0.322,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6489,
+      "auto_label": "negative_hand_x | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.2486,
+      "mean_activation": 0.2224,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": -0.463,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.443,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": -0.427,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": 0.317,
+          "direction": "positive"
+        },
+        {
+          "dim": "dx",
+          "r": -0.315,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7795,
+      "auto_label": "eef_high | positive_hand_z | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.2408,
+      "mean_activation": 0.4303,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.693,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.551,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.526,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.624,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": -0.617,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4714,
+      "auto_label": "eef_low | negative_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.2355,
+      "mean_activation": 0.1948,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.491,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper",
+          "r": -0.433,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": 0.343,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4063,
+      "auto_label": "gripper_closed | offset | negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.2342,
+      "mean_activation": 0.4454,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.81,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.547,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.433,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.508,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": 0.302,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5412,
+      "auto_label": "eef_high | onset | positive_gripper | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.229,
+      "mean_activation": 0.328,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": 0.612,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_z",
+          "r": 0.59,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.579,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.693,
+          "direction": "negative"
+        },
+        {
+          "dim": "dx",
+          "r": 0.407,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6548,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.229,
+      "mean_activation": 0.3266,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7707,
+      "auto_label": "eef_low | negative_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.2261,
+      "mean_activation": 0.2536,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.542,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper",
+          "r": -0.365,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": 0.326,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6302,
+      "auto_label": "gripper_open | positive_gripper",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.2241,
+      "mean_activation": 0.2801,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": 0.423,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6057,
+      "auto_label": "gripper_open | positive_gripper | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.2143,
+      "mean_activation": 0.2725,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": 0.407,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.394,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.311,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2170,
+      "auto_label": "eef_low | negative_hand_z",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.212,
+      "mean_activation": 0.2355,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.505,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1671,
+      "auto_label": "gripper_closed | negative_gripper | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.2107,
+      "mean_activation": 0.2365,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": -0.408,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.335,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3767,
+      "auto_label": "gripper_closed | offset | negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.1924,
+      "mean_activation": 0.2978,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.773,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.526,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.438,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.511,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6342,
+      "auto_label": "eef_low | negative_hand_z",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.1908,
+      "mean_activation": 0.3169,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.517,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4931,
+      "auto_label": "eef_low | negative_hand_z",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.1767,
+      "mean_activation": 0.2437,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.425,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.391,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 165,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1758,
+      "mean_activation": 0.2039,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7928,
+      "auto_label": "positive_hand_y",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1722,
+      "mean_activation": 0.227,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": 0.397,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6753,
+      "auto_label": "eef_high | onset | negative_episode_phase | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.165,
+      "mean_activation": 0.2819,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": -0.521,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.497,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.527,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1058,
+      "auto_label": "eef_high | positive_hand_z | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.1513,
+      "mean_activation": 0.2293,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.489,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.445,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.435,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.508,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": -0.444,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4551,
+      "auto_label": "eef_low | positive_hand_x",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.1506,
+      "mean_activation": 0.2248,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.474,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_z",
+          "r": -0.383,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 919,
+      "auto_label": "gripper_closed | negative_hand_x | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.1506,
+      "mean_activation": 0.2964,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": -0.559,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_y",
+          "r": -0.532,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.499,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.376,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7499,
+      "auto_label": "positive_hand_x",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.147,
+      "mean_activation": 0.2396,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.515,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7050,
+      "auto_label": "eef_low | positive_hand_x",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.1464,
+      "mean_activation": 0.2713,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.462,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_z",
+          "r": -0.432,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5532,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1454,
+      "mean_activation": 0.1869,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4430,
+      "auto_label": "eef_low | negative_hand_z",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.1454,
+      "mean_activation": 0.1955,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.423,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1666,
+      "auto_label": "gripper_open | onset | negative_episode_phase",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.1451,
+      "mean_activation": 0.2021,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": -0.41,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.401,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 412,
+      "auto_label": "negative_hand_x",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1437,
+      "mean_activation": 0.2185,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": -0.493,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.383,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5626,
+      "auto_label": "drives_dz",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1434,
+      "mean_activation": 0.1895,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.339,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1275,
+      "auto_label": "positive_hand_x",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1411,
+      "mean_activation": 0.2718,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.572,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1896,
+      "auto_label": "eef_high | positive_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.1366,
+      "mean_activation": 0.2165,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.368,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.361,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.403,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4818,
+      "auto_label": "offset | negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.133,
+      "mean_activation": 0.2527,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.643,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.383,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.406,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1998,
+      "auto_label": "negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1303,
+      "mean_activation": 0.1849,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.45,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.323,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6399,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.1245,
+      "mean_activation": 0.1864,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1336,
+      "auto_label": "negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1235,
+      "mean_activation": 0.2834,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.543,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.513,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.452,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.352,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6762,
+      "auto_label": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.1219,
+      "mean_activation": 0.214,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.596,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.449,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.384,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.538,
+          "direction": "negative"
+        },
+        {
+          "dim": "dz",
+          "r": -0.501,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7645,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1209,
+      "mean_activation": 0.2082,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4435,
+      "auto_label": "offset | negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.1202,
+      "mean_activation": 0.2443,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.67,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.379,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.444,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 459,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.1176,
+      "mean_activation": 0.2495,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5138,
+      "auto_label": "eef_high | positive_hand_z | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.1124,
+      "mean_activation": 0.2432,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.531,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.376,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.368,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.495,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": -0.449,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1612,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.1121,
+      "mean_activation": 0.2265,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2143,
+      "auto_label": "eef_high | positive_hand_z | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.1052,
+      "mean_activation": 0.2371,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.535,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.369,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.358,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.499,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": -0.442,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2932,
+      "auto_label": "gripper_closed | offset | negative_hand_y | drives_dx",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.1009,
+      "mean_activation": 0.2323,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.614,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.367,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dx",
+          "r": -0.356,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4345,
+      "auto_label": "gripper_open | positive_hand_x | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0996,
+      "mean_activation": 0.2192,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.392,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.311,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7713,
+      "auto_label": "gripper_open | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0983,
+      "mean_activation": 0.1765,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8159,
+      "auto_label": "negative_hand_y",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.098,
+      "mean_activation": 0.1906,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.417,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 806,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.097,
+      "mean_activation": 0.1782,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1493,
+      "auto_label": "eef_low | negative_hand_z",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0957,
+      "mean_activation": 0.1838,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": -0.369,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 15,
+      "auto_label": "gripper_open | positive_hand_x | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0947,
+      "mean_activation": 0.2246,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.43,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.339,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3524,
+      "auto_label": "eef_low | drives_dy",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0931,
+      "mean_activation": 0.2549,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "dy",
+          "r": -0.465,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7517,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0911,
+      "mean_activation": 0.1534,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5266,
+      "auto_label": "eef_high | positive_hand_x | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0908,
+      "mean_activation": 0.2427,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": 0.406,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_z",
+          "r": 0.397,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.357,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.424,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": -0.365,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 729,
+      "auto_label": "gripper_closed | negative_hand_x",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0876,
+      "mean_activation": 0.1881,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": -0.437,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.361,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2829,
+      "auto_label": "eef_high | onset | positive_hand_z | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0859,
+      "mean_activation": 0.2687,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.535,
+          "direction": "positive"
+        },
+        {
+          "dim": "hand_x",
+          "r": 0.379,
+          "direction": "positive"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.354,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.479,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper_cmd",
+          "r": -0.433,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3052,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0856,
+      "mean_activation": 0.1708,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3705,
+      "auto_label": "eef_high | onset | positive_gripper | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0849,
+      "mean_activation": 0.1965,
+      "state_correlations": [
+        {
+          "dim": "gripper",
+          "r": 0.369,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.362,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.421,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2917,
+      "auto_label": "eef_high | onset | negative_episode_phase | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0849,
+      "mean_activation": 0.2151,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": -0.401,
+          "direction": "negative"
+        },
+        {
+          "dim": "gripper",
+          "r": 0.354,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.414,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2444,
+      "auto_label": "gripper_closed | negative_hand_x",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0827,
+      "mean_activation": 0.205,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": -0.411,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1510,
+      "auto_label": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0823,
+      "mean_activation": 0.1831,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.361,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.377,
+          "direction": "negative"
+        },
+        {
+          "dim": "dz",
+          "r": -0.303,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 49,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "sustained",
+      "geometric_label": null,
+      "firing_rate": 0.0781,
+      "mean_activation": 0.2017,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2782,
+      "auto_label": "eef_high | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0778,
+      "mean_activation": 0.1703,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.31,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4508,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0778,
+      "mean_activation": 0.1832,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7092,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0764,
+      "mean_activation": 0.1796,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 874,
+      "auto_label": "gripper_closed | offset | negative_hand_y",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0755,
+      "mean_activation": 0.2171,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.441,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.356,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4972,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0748,
+      "mean_activation": 0.1912,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 943,
+      "auto_label": "eef_high | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0745,
+      "mean_activation": 0.1817,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.303,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3799,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0745,
+      "mean_activation": 0.2146,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5387,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0735,
+      "mean_activation": 0.1735,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 55,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0732,
+      "mean_activation": 0.1776,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5649,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0725,
+      "mean_activation": 0.1441,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2119,
+      "auto_label": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0715,
+      "mean_activation": 0.1822,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.371,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.383,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 897,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0715,
+      "mean_activation": 0.1805,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3170,
+      "auto_label": "gripper_closed | offset",
+      "confidence": "medium",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0709,
+      "mean_activation": 0.1867,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5686,
+      "auto_label": "gripper_closed | negative_hand_x",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0696,
+      "mean_activation": 0.2096,
+      "state_correlations": [
+        {
+          "dim": "hand_x",
+          "r": -0.364,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 623,
+      "auto_label": "gripper_closed | offset | negative_hand_y",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0686,
+      "mean_activation": 0.2671,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.524,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.395,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.36,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3124,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.068,
+      "mean_activation": 0.2035,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4191,
+      "auto_label": "offset | negative_hand_y",
+      "confidence": "medium",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.068,
+      "mean_activation": 0.1911,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.381,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8088,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0666,
+      "mean_activation": 0.183,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 989,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0663,
+      "mean_activation": 0.1766,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8184,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0663,
+      "mean_activation": 0.208,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6868,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.066,
+      "mean_activation": 0.1803,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 38,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0644,
+      "mean_activation": 0.1781,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1743,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.064,
+      "mean_activation": 0.1916,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7954,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0624,
+      "mean_activation": 0.1678,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 286,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0624,
+      "mean_activation": 0.1895,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3628,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0621,
+      "mean_activation": 0.1627,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4149,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0617,
+      "mean_activation": 0.1727,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1034,
+      "auto_label": "offset | negative_hand_y",
+      "confidence": "medium",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0611,
+      "mean_activation": 0.2617,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.467,
+          "direction": "negative"
+        },
+        {
+          "dim": "hand_x",
+          "r": -0.397,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2525,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0604,
+      "mean_activation": 0.148,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8041,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0598,
+      "mean_activation": 0.1798,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3032,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0591,
+      "mean_activation": 0.2159,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3263,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0588,
+      "mean_activation": 0.1835,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1951,
+      "auto_label": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0578,
+      "mean_activation": 0.1892,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.353,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.342,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7348,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0555,
+      "mean_activation": 0.1812,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1974,
+      "auto_label": "eef_high | onset | positive_hand_z | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0552,
+      "mean_activation": 0.212,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.449,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.336,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 717,
+      "auto_label": "offset | negative_hand_y",
+      "confidence": "medium",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0549,
+      "mean_activation": 0.2279,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.478,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3557,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0536,
+      "mean_activation": 0.1584,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5237,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0526,
+      "mean_activation": 0.172,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1011,
+      "auto_label": "eef_high",
+      "confidence": "medium",
+      "temporal_profile": "sustained",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0523,
+      "mean_activation": 0.2073,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3664,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0516,
+      "mean_activation": 0.1788,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3010,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0503,
+      "mean_activation": 0.1707,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3693,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0503,
+      "mean_activation": 0.1967,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4247,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "sustained",
+      "geometric_label": null,
+      "firing_rate": 0.05,
+      "mean_activation": 0.1897,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7183,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.05,
+      "mean_activation": 0.1849,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5743,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0493,
+      "mean_activation": 0.1827,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2061,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0493,
+      "mean_activation": 0.1839,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8138,
+      "auto_label": "offset | negative_hand_y",
+      "confidence": "medium",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.049,
+      "mean_activation": 0.2027,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.392,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 912,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0477,
+      "mean_activation": 0.173,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 390,
+      "auto_label": "eef_low | drives_dy",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.047,
+      "mean_activation": 0.1975,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "dy",
+          "r": -0.316,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5540,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.047,
+      "mean_activation": 0.1987,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2309,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0464,
+      "mean_activation": 0.1829,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 442,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0451,
+      "mean_activation": 0.1704,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2935,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0451,
+      "mean_activation": 0.197,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5306,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "sustained",
+      "geometric_label": null,
+      "firing_rate": 0.0438,
+      "mean_activation": 0.2002,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4248,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0434,
+      "mean_activation": 0.1553,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6950,
+      "auto_label": "eef_high | positive_hand_z | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0415,
+      "mean_activation": 0.2153,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.353,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.31,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3375,
+      "auto_label": "eef_high | onset | drives_gripper_cmd",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0412,
+      "mean_activation": 0.2042,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "gripper_cmd",
+          "r": -0.308,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6913,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0412,
+      "mean_activation": 0.1648,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3039,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0408,
+      "mean_activation": 0.1733,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1133,
+      "auto_label": "negative_hand_y",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0402,
+      "mean_activation": 0.2102,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.35,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6576,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0402,
+      "mean_activation": 0.1674,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1873,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0399,
+      "mean_activation": 0.1665,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3798,
+      "auto_label": "eef_high | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0395,
+      "mean_activation": 0.1866,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.349,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7830,
+      "auto_label": "eef_high",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0395,
+      "mean_activation": 0.1854,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3698,
+      "auto_label": "gripper_closed | offset | negative_hand_y",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0392,
+      "mean_activation": 0.2099,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.357,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5646,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0392,
+      "mean_activation": 0.1498,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3140,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0389,
+      "mean_activation": 0.1925,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6942,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0385,
+      "mean_activation": 0.1633,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6241,
+      "auto_label": "gripper_closed | offset | negative_hand_y",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0379,
+      "mean_activation": 0.2052,
+      "state_correlations": [
+        {
+          "dim": "hand_y",
+          "r": -0.417,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5938,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0379,
+      "mean_activation": 0.1953,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3029,
+      "auto_label": "gripper_open | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0376,
+      "mean_activation": 0.1935,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5232,
+      "auto_label": "gripper_open | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0376,
+      "mean_activation": 0.182,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7719,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0372,
+      "mean_activation": 0.1755,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2167,
+      "auto_label": "gripper_open | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0372,
+      "mean_activation": 0.2141,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1500,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0372,
+      "mean_activation": 0.169,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3189,
+      "auto_label": "eef_high",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0372,
+      "mean_activation": 0.2337,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6490,
+      "auto_label": "eef_low | drives_dy",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0369,
+      "mean_activation": 0.2654,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "dy",
+          "r": -0.476,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5749,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0363,
+      "mean_activation": 0.1773,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5195,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0363,
+      "mean_activation": 0.152,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1540,
+      "auto_label": "eef_high | onset | positive_hand_z | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0363,
+      "mean_activation": 0.2059,
+      "state_correlations": [
+        {
+          "dim": "hand_z",
+          "r": 0.353,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.353,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2856,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0359,
+      "mean_activation": 0.162,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3128,
+      "auto_label": "eef_high | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0359,
+      "mean_activation": 0.1672,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4558,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0356,
+      "mean_activation": 0.1703,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1651,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0356,
+      "mean_activation": 0.1955,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2208,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0346,
+      "mean_activation": 0.2006,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1826,
+      "auto_label": "eef_high | onset | drives_dz",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0346,
+      "mean_activation": 0.1887,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "dz",
+          "r": -0.308,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2031,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0346,
+      "mean_activation": 0.1895,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6101,
+      "auto_label": "eef_high | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.0346,
+      "mean_activation": 0.1945,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3776,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.034,
+      "mean_activation": 0.1799,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6193,
+      "auto_label": "gripper_open | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.034,
+      "mean_activation": 0.1777,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7832,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.034,
+      "mean_activation": 0.1792,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3512,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0336,
+      "mean_activation": 0.1855,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3749,
+      "auto_label": "gripper_open | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0333,
+      "mean_activation": 0.1618,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6347,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0333,
+      "mean_activation": 0.1848,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5243,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.033,
+      "mean_activation": 0.1715,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4443,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.033,
+      "mean_activation": 0.1757,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5705,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.033,
+      "mean_activation": 0.1856,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4142,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "sustained",
+      "geometric_label": null,
+      "firing_rate": 0.0327,
+      "mean_activation": 0.1604,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6059,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0327,
+      "mean_activation": 0.1494,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3980,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0327,
+      "mean_activation": 0.2159,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7651,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.032,
+      "mean_activation": 0.1709,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3618,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0314,
+      "mean_activation": 0.1859,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5203,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0314,
+      "mean_activation": 0.1957,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5054,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0314,
+      "mean_activation": 0.1662,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2682,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0314,
+      "mean_activation": 0.1708,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1160,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.031,
+      "mean_activation": 0.18,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2881,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.031,
+      "mean_activation": 0.1675,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4902,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.031,
+      "mean_activation": 0.1911,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3694,
+      "auto_label": "eef_high | onset",
+      "confidence": "medium",
+      "temporal_profile": "onset",
+      "geometric_label": "eef_high",
+      "firing_rate": 0.031,
+      "mean_activation": 0.1772,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6067,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0307,
+      "mean_activation": 0.1722,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7604,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0307,
+      "mean_activation": 0.1573,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4801,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0307,
+      "mean_activation": 0.1558,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1695,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0297,
+      "mean_activation": 0.1617,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5012,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0294,
+      "mean_activation": 0.1649,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5274,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0291,
+      "mean_activation": 0.2205,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2320,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0291,
+      "mean_activation": 0.1832,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2836,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0291,
+      "mean_activation": 0.1433,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1747,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0291,
+      "mean_activation": 0.1605,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2533,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0287,
+      "mean_activation": 0.2022,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5823,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0287,
+      "mean_activation": 0.1793,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 73,
+      "auto_label": "eef_low",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "eef_low",
+      "firing_rate": 0.0284,
+      "mean_activation": 0.1514,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5678,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0284,
+      "mean_activation": 0.1783,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1126,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0284,
+      "mean_activation": 0.1966,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6733,
+      "auto_label": "gripper_closed",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_closed",
+      "firing_rate": 0.0284,
+      "mean_activation": 0.1321,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2301,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0281,
+      "mean_activation": 0.1802,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3710,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0278,
+      "mean_activation": 0.1415,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6483,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0278,
+      "mean_activation": 0.144,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1890,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0274,
+      "mean_activation": 0.1812,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6847,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0274,
+      "mean_activation": 0.1669,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4666,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0274,
+      "mean_activation": 0.1789,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8042,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0271,
+      "mean_activation": 0.1518,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5464,
+      "auto_label": "gripper_open",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": "gripper_open",
+      "firing_rate": 0.0268,
+      "mean_activation": 0.1558,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    }
+  ]
+}

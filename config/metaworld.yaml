@@ -1,0 +1,52 @@
+# ============================================================
+# MetaWorld – generic config (works for ALL MetaWorld tasks)
+# HDF5 produced by: IPT_3d/env/Metaworld/generate_metaworld_demos.py
+#
+# All MetaWorld tasks share the same HDF5 layout (obs dim=39, act dim=4).
+# Override the task name with --task when running create_zarr.py.
+#
+# Usage – specific task:
+#   python create_zarr.py \
+#       --config config/metaworld.yaml \
+#       --hdf5   IPT_3d/env/Metaworld/demos/pick-place-v3/pick-place-v3_corner3_100demos.hdf5 \
+#       --output zarr/metaworld_pick_place.zarr \
+#       --task   pick-place-v3
+#
+# Usage – other cameras (corner, corner2, topview, behindGripper, gripperPOV):
+#   Change the point_clouds[0].path below to obs/<camera_name>/pointcloud
+# ============================================================
+
+task:
+  name: metaworld_task          # override via --task on CLI
+  description: "MetaWorld task (Sawyer arm, 39-dim obs, 4-dim action)"
+
+hdf5:
+  episode_group: data
+  episode_prefix: episode
+
+  observations:
+    # ── Robot state only (concatenated → agent_pos in zarr) ─
+    # MetaWorld obs (39-dim) mixes robot + object + goal. We extract
+    # only the robot-relevant saved sub-datasets:
+    #   obs/hand_pos  [3]  – end-effector XYZ position (EE)
+    #   obs/gripper   [1]  – normalised gripper opening
+    # Object obs (obs/obj_pos, obs/obj_quat) and goal (obs/goal_pos)
+    # are intentionally excluded from agent_pos.
+    agent_pos:
+      - path: obs/hand_pos
+        shape: [3]        # EE XYZ (Sawyer end-effector position)
+      - path: obs/gripper
+        shape: [1]        # normalised gripper distance apart
+
+    point_clouds:
+      - name: point_cloud
+        type: precomputed
+        path: obs/{camera}/pointcloud    # {camera} is resolved at runtime from HDF5 meta
+        shape: [1024, 6]
+
+  action:
+    path: action
+    shape: [4]            # MetaWorld Sawyer action: delta-xyz + gripper
+
+output:
+  num_points: 1024

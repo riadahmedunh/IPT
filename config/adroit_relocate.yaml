@@ -1,0 +1,37 @@
+# ============================================================
+# Adroit Hand – Relocate task
+# HDF5 produced by: IPT_3d/env/adroit/generate_adroit_demos.py
+#
+# Usage:
+#   python create_zarr.py \
+#       --config config/adroit_relocate.yaml \
+#       --hdf5   IPT_3d/env/adroit/demos/adroit_relocate/adroit_relocate_cam1_100demos.hdf5 \
+#       --output zarr/adroit_relocate.zarr
+# ============================================================
+
+task:
+  name: adroit_relocate
+  description: "Adroit Hand – pick and place a ball to a target location"
+
+hdf5:
+  episode_group: data
+  episode_prefix: episode
+
+  observations:
+    # ── Robot state only (concatenated → agent_pos in zarr) ─
+    agent_pos:
+      - path: obs/hand_joints
+        shape: [24]       # 24 DOF ShadowHand joint angles
+
+    point_clouds:
+      - name: point_cloud
+        type: precomputed
+        path: obs/cam1/pointcloud  # camera: cam1
+        shape: [1024, 6]
+
+  action:
+    path: action
+    shape: [30]           # relocate-v0 action dimension
+
+output:
+  num_points: 1024

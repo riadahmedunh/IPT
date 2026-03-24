@@ -1,0 +1,34 @@
+# ============================================================
+# DexArt – Toilet task
+# HDF5 produced by: IPT_3d/env/dexart-release/generate_multiview_demo.py
+#
+# Usage:
+#   python create_zarr.py \
+#       --config config/dexart_toilet.yaml \
+#       --hdf5   IPT_3d/env/dexart-release/demonstrations_toilet/toilet_*_demos.hdf5 \
+#       --output zarr/dexart_toilet.zarr
+# ============================================================
+
+task:
+  name: dexart_toilet
+  description: "DexArt – lift the toilet lid"
+
+hdf5:
+  episode_group: null
+  episode_prefix: episode
+
+  observations:
+    agent_pos: []
+
+    point_clouds:
+      - name: point_cloud
+        type: precomputed_per_step
+        path: point_clouds
+        shape: null
+
+  action:
+    path: actions
+    shape: null
+
+output:
+  num_points: 1024

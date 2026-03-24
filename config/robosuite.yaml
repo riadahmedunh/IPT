@@ -1,0 +1,71 @@
+# ============================================================
+# Robosuite – Stacking Cups (dual-view RGB-D)
+# HDF5 produced by a Robosuite recorder with agentview + eye_in_hand cameras.
+#
+# This config replicates the original create_zarr.py behaviour:
+#   state  = joint_states(7) + ee_pos(3) + ee_rot_mat(9) + gripper(2) = 21
+#   agentview_point_cloud    – backprojected from agentview RGB-D
+#   eye_in_hand_point_cloud  – backprojected from eye_in_hand RGB-D
+#
+# Usage:
+#   python create_zarr.py \
+#       --config config/robosuite.yaml \
+#       --hdf5   /media/carl_ma/MyPassport/stacking_cups/demo.hdf5 \
+#       --output /media/carl_ma/MyPassport/stacking_cups/stacking_cups.zarr
+# ============================================================
+
+task:
+  name: robosuite_stacking_cups
+  description: "Robosuite – stack cups (Panda arm, dual RGB-D cameras)"
+
+hdf5:
+  # Episodes live under data/demo_0, demo_1, …
+  episode_group: data
+  episode_prefix: demo
+
+  observations:
+    # ── Robot state only (concatenated → agent_pos in zarr) ─────────
+    # Excludes all object observations. Total output dim = 7+12+2 = 21.
+    agent_pos:
+      - path: obs/joint_states
+        shape: [7]            # 7-DOF Panda arm joint positions
+      - path: obs/ee_states
+        shape: [16]           # flattened 4×4 transform (col-major)
+        processing: ee_pose   # → extracts EE pos(3) + rot_mat(9) = 12 dims
+      - path: obs/gripper_states
+        shape: [2]            # parallel-gripper finger positions
+
+    # ── Point clouds from RGB-D ──────────────────────────────────────
+    # shape: null → output shape is [num_points, 6]; input validated via
+    # camera dimensions implicitly (depth > 0 filter applied during backprojection).
+    point_clouds:
+      - name: agentview_point_cloud
+        type: rgbd
+        rgb_path:   obs/agentview_rgb
+        depth_path: obs/agentview_rgb_depth
+        shape: null           # backprojected; output = [num_points, 6]
+        camera:
+          fx: 320.0
+          fy: 320.0
+          cx: 160.0
+          cy: 120.0
+          depth_scale: 0.001
+
+      - name: eye_in_hand_point_cloud
+        type: rgbd
+        rgb_path:   obs/eye_in_hand_rgb
+        depth_path: obs/eye_in_hand_rgb_depth
+        shape: null
+        camera:
+          fx: 320.0
+          fy: 320.0
+          cx: 160.0
+          cy: 120.0
+          depth_scale: 0.001
+
+  action:
+    path: actions             # note: Robosuite uses plural 'actions'
+    shape: null               # set once you know the exact action dimension
+
+output:
+  num_points: 8192

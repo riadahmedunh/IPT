@@ -1,0 +1,5351 @@
+{
+  "metadata": {
+    "n_neurons_labelled": 200,
+    "d_hidden": 8192,
+    "k": 32,
+    "n_frames": 2365,
+    "note": "auto_label is generated automatically from state correlations, temporal profiles, and geometric heuristics. Set 'human_label' to override for any neuron you inspect manually."
+  },
+  "label_dict": {
+    "4356": "positive_joint_11 | drives_torque_2",
+    "7391": "positive_joint_9 | drives_torque_2",
+    "1252": "negative_joint_10 | drives_torque_7",
+    "261": "negative_joint_10 | drives_action_dim_27",
+    "5184": "positive_joint_16 | drives_torque_4",
+    "6534": "positive_joint_3 | drives_torque_6",
+    "1268": "negative_joint_18 | drives_torque_9",
+    "1305": "negative_joint_9 | drives_torque_16",
+    "8029": "positive_joint_13 | drives_torque_2",
+    "6797": "positive_joint_16 | drives_torque_8",
+    "6169": "negative_joint_9 | drives_torque_16",
+    "3273": "positive_joint_13 | drives_torque_2",
+    "5801": "positive_joint_5 | drives_torque_0",
+    "7463": "negative_joint_9 | drives_torque_2",
+    "3534": "negative_episode_phase | drives_torque_4",
+    "5848": "onset | positive_joint_22 | drives_torque_2",
+    "4339": "negative_joint_9 | drives_torque_2",
+    "6216": "negative_joint_3 | drives_torque_0",
+    "2032": "negative_joint_9 | drives_torque_2",
+    "5638": "positive_joint_3 | drives_torque_3",
+    "6845": "onset | negative_joint_9 | drives_torque_12",
+    "5825": "onset | negative_joint_9 | drives_action_dim_26",
+    "239": "negative_joint_17 | drives_torque_16",
+    "2835": "negative_joint_8 | drives_action_dim_26",
+    "5244": "negative_joint_8 | drives_action_dim_26",
+    "6601": "negative_joint_23 | drives_torque_9",
+    "1187": "onset | negative_joint_9 | drives_action_dim_26",
+    "4889": "offset | positive_episode_phase | drives_torque_4",
+    "5399": "offset | positive_joint_16 | drives_torque_4",
+    "6418": "unlabelled",
+    "241": "onset | negative_joint_21 | drives_action_dim_26",
+    "4246": "positive_joint_14 | drives_action_dim_26",
+    "4686": "offset | positive_episode_phase | drives_torque_4",
+    "6782": "negative_joint_20 | drives_torque_23",
+    "5501": "negative_joint_0 | drives_torque_9",
+    "7424": "offset | positive_joint_16 | drives_torque_4",
+    "1415": "offset | positive_episode_phase | drives_torque_4",
+    "5449": "negative_joint_23 | drives_torque_2",
+    "1290": "positive_joint_16 | drives_torque_4",
+    "6419": "onset | negative_joint_21 | drives_torque_18",
+    "3133": "offset | positive_episode_phase | drives_torque_4",
+    "3214": "onset | negative_joint_19 | drives_action_dim_26",
+    "1930": "onset | negative_joint_19 | drives_torque_18",
+    "29": "negative_joint_23 | drives_torque_0",
+    "2328": "negative_joint_23 | drives_torque_3",
+    "3197": "negative_joint_0 | drives_action_dim_27",
+    "148": "positive_joint_16 | drives_torque_14",
+    "5217": "negative_joint_20 | drives_torque_1",
+    "7523": "positive_joint_11 | drives_torque_3",
+    "4690": "offset | positive_episode_phase | drives_torque_4",
+    "7771": "positive_joint_1 | drives_torque_3",
+    "2250": "positive_joint_15 | drives_torque_9",
+    "8032": "positive_joint_22 | drives_torque_18",
+    "2332": "negative_joint_10 | drives_torque_4",
+    "4887": "negative_joint_1 | drives_torque_18",
+    "7285": "positive_joint_5 | drives_torque_9",
+    "4037": "offset | positive_joint_16 | drives_torque_4",
+    "705": "positive_joint_4 | drives_torque_9",
+    "6151": "unlabelled",
+    "6290": "negative_joint_23 | drives_torque_2",
+    "2510": "onset | negative_joint_20 | drives_torque_1",
+    "4001": "offset | positive_episode_phase | drives_torque_4",
+    "4533": "positive_joint_5 | drives_torque_9",
+    "2580": "onset | negative_joint_20 | drives_torque_23",
+    "1033": "positive_joint_13 | drives_torque_9",
+    "6276": "negative_joint_0 | drives_action_dim_27",
+    "7554": "onset | negative_joint_19 | drives_action_dim_26",
+    "4893": "positive_joint_10 | drives_torque_9",
+    "4759": "offset | positive_joint_17 | drives_torque_4",
+    "5989": "offset | positive_joint_12 | drives_torque_4",
+    "1792": "positive_joint_22 | drives_torque_18",
+    "7466": "positive_episode_phase | drives_torque_4",
+    "3512": "offset | positive_joint_16 | drives_torque_4",
+    "3458": "positive_joint_11",
+    "2978": "positive_joint_2 | drives_torque_7",
+    "3104": "positive_joint_2 | drives_action_dim_27",
+    "1590": "offset | positive_joint_8 | drives_torque_4",
+    "1786": "drives_torque_4",
+    "1684": "negative_joint_23 | drives_torque_9",
+    "4024": "offset | positive_episode_phase | drives_torque_4",
+    "5002": "positive_episode_phase | drives_torque_4",
+    "6682": "onset | negative_joint_20 | drives_torque_1",
+    "3226": "unlabelled",
+    "3094": "positive_joint_2 | drives_torque_7",
+    "4205": "drives_torque_9",
+    "4813": "negative_joint_20 | drives_torque_1",
+    "5386": "drives_torque_18",
+    "2924": "drives_torque_3",
+    "6629": "drives_action_dim_27",
+    "3367": "positive_joint_15 | drives_torque_9",
+    "3093": "drives_action_dim_24",
+    "3634": "unlabelled",
+    "4306": "drives_torque_7",
+    "2302": "positive_joint_16",
+    "4526": "unlabelled",
+    "521": "offset",
+    "967": "drives_torque_18",
+    "2206": "offset",
+    "3234": "onset | negative_joint_19 | drives_torque_18",
+    "289": "offset",
+    "1273": "rare_event",
+    "623": "rare_event",
+    "6367": "rare_event",
+    "3721": "offset",
+    "8030": "positive_joint_16",
+    "3089": "drives_torque_18",
+    "5505": "drives_torque_9",
+    "7941": "drives_torque_10",
+    "1120": "rare_event",
+    "1173": "rare_event",
+    "5183": "rare_event",
+    "2996": "rare_event",
+    "5773": "rare_event",
+    "7317": "offset | positive_joint_16",
+    "435": "positive_joint_16",
+    "3181": "offset | drives_torque_10",
+    "6505": "offset",
+    "6415": "offset",
+    "4006": "rare_event",
+    "2963": "drives_action_dim_24",
+    "6785": "offset",
+    "7797": "rare_event",
+    "2029": "onset",
+    "5547": "rare_event",
+    "2326": "rare_event",
+    "7921": "offset",
+    "2090": "rare_event",
+    "4675": "rare_event",
+    "4956": "offset",
+    "7568": "offset",
+    "4957": "rare_event",
+    "5767": "rare_event",
+    "4670": "rare_event",
+    "7351": "offset",
+    "4435": "onset",
+    "1149": "rare_event",
+    "2604": "offset",
+    "4545": "offset",
+    "3646": "rare_event",
+    "5849": "rare_event",
+    "4747": "rare_event",
+    "1908": "offset",
+    "5496": "rare_event",
+    "557": "offset",
+    "7395": "drives_torque_9",
+    "1052": "rare_event",
+    "1934": "rare_event",
+    "1452": "rare_event",
+    "3602": "rare_event",
+    "6502": "rare_event",
+    "2391": "onset",
+    "4214": "rare_event",
+    "1659": "rare_event",
+    "5258": "rare_event",
+    "3178": "rare_event",
+    "6114": "rare_event",
+    "2254": "rare_event",
+    "8113": "rare_event",
+    "2627": "rare_event",
+    "7562": "rare_event",
+    "2196": "rare_event",
+    "2678": "rare_event",
+    "5458": "rare_event",
+    "134": "offset",
+    "6401": "offset",
+    "1457": "rare_event",
+    "6764": "rare_event",
+    "5250": "rare_event",
+    "4901": "rare_event",
+    "7180": "offset",
+    "4164": "offset",
+    "6157": "rare_event",
+    "4034": "rare_event",
+    "343": "rare_event",
+    "2741": "rare_event",
+    "5263": "rare_event",
+    "4402": "rare_event",
+    "7082": "offset",
+    "1399": "rare_event",
+    "3495": "rare_event",
+    "7532": "offset",
+    "8101": "rare_event",
+    "7746": "offset",
+    "6478": "rare_event",
+    "7658": "offset",
+    "6982": "rare_event",
+    "6498": "rare_event",
+    "5178": "rare_event",
+    "6136": "offset",
+    "798": "rare_event",
+    "1163": "onset",
+    "7012": "offset",
+    "2933": "rare_event",
+    "1203": "rare_event",
+    "446": "offset",
+    "5583": "rare_event",
+    "2526": "rare_event",
+    "905": "offset",
+    "6074": "rare_event",
+    "3065": "rare_event"
+  },
+  "neurons": [
+    {
+      "neuron_id": 4356,
+      "auto_label": "positive_joint_11 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 1.0,
+      "mean_activation": 0.6374,
+      "state_correlations": [
+        {
+          "dim": "joint_11",
+          "r": 0.845,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_19",
+          "r": 0.829,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_13",
+          "r": 0.816,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": -0.762,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_3",
+          "r": 0.731,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.636,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7391,
+      "auto_label": "positive_joint_9 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 1.0,
+      "mean_activation": 1.0339,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": 0.882,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_13",
+          "r": 0.873,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_12",
+          "r": 0.835,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": -0.732,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_16",
+          "r": 0.703,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.698,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1252,
+      "auto_label": "negative_joint_10 | drives_torque_7",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.9996,
+      "mean_activation": 0.5015,
+      "state_correlations": [
+        {
+          "dim": "joint_10",
+          "r": -0.712,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_0",
+          "r": 0.607,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_22",
+          "r": -0.545,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_7",
+          "r": -0.633,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_15",
+          "r": -0.596,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_11",
+          "r": -0.566,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 261,
+      "auto_label": "negative_joint_10 | drives_action_dim_27",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.9205,
+      "mean_activation": 0.4512,
+      "state_correlations": [
+        {
+          "dim": "joint_10",
+          "r": -0.589,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_2",
+          "r": -0.566,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_0",
+          "r": 0.563,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_27",
+          "r": 0.636,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_7",
+          "r": -0.634,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_22",
+          "r": -0.607,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5184,
+      "auto_label": "positive_joint_16 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.8799,
+      "mean_activation": 0.3061,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.465,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.458,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.414,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.411,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_12",
+          "r": 0.333,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_14",
+          "r": -0.332,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6534,
+      "auto_label": "positive_joint_3 | drives_torque_6",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.8664,
+      "mean_activation": 0.4088,
+      "state_correlations": [
+        {
+          "dim": "joint_3",
+          "r": 0.551,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_11",
+          "r": 0.545,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": 0.509,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_6",
+          "r": -0.459,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.443,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_3",
+          "r": 0.417,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1268,
+      "auto_label": "negative_joint_18 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.8457,
+      "mean_activation": 0.266,
+      "state_correlations": [
+        {
+          "dim": "joint_18",
+          "r": -0.403,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_5",
+          "r": -0.384,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_6",
+          "r": -0.368,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": -0.383,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_0",
+          "r": 0.316,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1305,
+      "auto_label": "negative_joint_9 | drives_torque_16",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.8457,
+      "mean_activation": 0.3985,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.724,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_8",
+          "r": -0.664,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.62,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_16",
+          "r": -0.626,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_13",
+          "r": -0.531,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": -0.491,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8029,
+      "auto_label": "positive_joint_13 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.8,
+      "mean_activation": 0.3214,
+      "state_correlations": [
+        {
+          "dim": "joint_13",
+          "r": 0.739,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_23",
+          "r": -0.733,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_9",
+          "r": 0.698,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": -0.63,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.463,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_18",
+          "r": -0.462,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6797,
+      "auto_label": "positive_joint_16 | drives_torque_8",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.7818,
+      "mean_activation": 0.3386,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.579,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.533,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": -0.523,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_8",
+          "r": 0.563,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": 0.526,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_4",
+          "r": -0.508,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6169,
+      "auto_label": "negative_joint_9 | drives_torque_16",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.7285,
+      "mean_activation": 0.4621,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.874,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_8",
+          "r": -0.843,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_18",
+          "r": -0.803,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_16",
+          "r": -0.755,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.699,
+          "direction": "negative"
+        },
+        {
+          "dim": "action_dim_26",
+          "r": 0.678,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3273,
+      "auto_label": "positive_joint_13 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.5844,
+      "mean_activation": 0.4063,
+      "state_correlations": [
+        {
+          "dim": "joint_13",
+          "r": 0.896,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_12",
+          "r": 0.862,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_9",
+          "r": 0.853,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": -0.726,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_3",
+          "r": 0.606,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.597,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5801,
+      "auto_label": "positive_joint_5 | drives_torque_0",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.4981,
+      "mean_activation": 0.3524,
+      "state_correlations": [
+        {
+          "dim": "joint_5",
+          "r": 0.823,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_23",
+          "r": -0.807,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_11",
+          "r": 0.783,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_0",
+          "r": -0.667,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_3",
+          "r": 0.62,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.58,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7463,
+      "auto_label": "negative_joint_9 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.4922,
+      "mean_activation": 0.5491,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.929,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.903,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_8",
+          "r": -0.892,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": 0.786,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.727,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_4",
+          "r": 0.724,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3534,
+      "auto_label": "negative_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.4833,
+      "mean_activation": 0.2171,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": -0.789,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_8",
+          "r": -0.759,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_9",
+          "r": -0.759,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": 0.699,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": 0.642,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.603,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5848,
+      "auto_label": "onset | positive_joint_22 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.4736,
+      "mean_activation": 0.3198,
+      "state_correlations": [
+        {
+          "dim": "joint_22",
+          "r": 0.878,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_19",
+          "r": -0.848,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_9",
+          "r": -0.847,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": 0.915,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_4",
+          "r": 0.765,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_18",
+          "r": 0.696,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4339,
+      "auto_label": "negative_joint_9 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.4486,
+      "mean_activation": 0.5998,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.903,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.886,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_18",
+          "r": -0.869,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": 0.789,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.745,
+          "direction": "negative"
+        },
+        {
+          "dim": "action_dim_26",
+          "r": 0.731,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6216,
+      "auto_label": "negative_joint_3 | drives_torque_0",
+      "confidence": "high",
+      "temporal_profile": "sustained",
+      "geometric_label": null,
+      "firing_rate": 0.4338,
+      "mean_activation": 0.2514,
+      "state_correlations": [
+        {
+          "dim": "joint_3",
+          "r": -0.591,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_11",
+          "r": -0.568,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_7",
+          "r": -0.561,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_0",
+          "r": 0.62,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_11",
+          "r": -0.566,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_3",
+          "r": -0.533,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2032,
+      "auto_label": "negative_joint_9 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.4173,
+      "mean_activation": 0.3715,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.91,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.861,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_8",
+          "r": -0.86,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": 0.725,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.725,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.72,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5638,
+      "auto_label": "positive_joint_3 | drives_torque_3",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.403,
+      "mean_activation": 0.2985,
+      "state_correlations": [
+        {
+          "dim": "joint_3",
+          "r": 0.724,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_11",
+          "r": 0.707,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_23",
+          "r": -0.627,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_3",
+          "r": 0.581,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.575,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.451,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6845,
+      "auto_label": "onset | negative_joint_9 | drives_torque_12",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.3996,
+      "mean_activation": 0.5248,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.888,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_18",
+          "r": -0.871,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_17",
+          "r": -0.869,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_12",
+          "r": -0.769,
+          "direction": "negative"
+        },
+        {
+          "dim": "action_dim_26",
+          "r": 0.767,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.749,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5825,
+      "auto_label": "onset | negative_joint_9 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.3877,
+      "mean_activation": 0.3717,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.871,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.85,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_18",
+          "r": -0.834,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.781,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.773,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.757,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 239,
+      "auto_label": "negative_joint_17 | drives_torque_16",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.3835,
+      "mean_activation": 0.3761,
+      "state_correlations": [
+        {
+          "dim": "joint_17",
+          "r": -0.839,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_18",
+          "r": -0.826,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.782,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_16",
+          "r": -0.757,
+          "direction": "negative"
+        },
+        {
+          "dim": "action_dim_26",
+          "r": 0.754,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": 0.745,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2835,
+      "auto_label": "negative_joint_8 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.367,
+      "mean_activation": 0.2327,
+      "state_correlations": [
+        {
+          "dim": "joint_8",
+          "r": -0.664,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_9",
+          "r": -0.659,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.636,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.758,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.719,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_21",
+          "r": -0.661,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5244,
+      "auto_label": "negative_joint_8 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.356,
+      "mean_activation": 0.2794,
+      "state_correlations": [
+        {
+          "dim": "joint_8",
+          "r": -0.773,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_9",
+          "r": -0.773,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_17",
+          "r": -0.765,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.805,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.779,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.775,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6601,
+      "auto_label": "negative_joint_23 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.3416,
+      "mean_activation": 0.3276,
+      "state_correlations": [
+        {
+          "dim": "joint_23",
+          "r": -0.766,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_5",
+          "r": 0.699,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_21",
+          "r": 0.635,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.723,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.635,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_3",
+          "r": 0.474,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1187,
+      "auto_label": "onset | negative_joint_9 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.3323,
+      "mean_activation": 0.3079,
+      "state_correlations": [
+        {
+          "dim": "joint_9",
+          "r": -0.852,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_18",
+          "r": -0.826,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.82,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.813,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.801,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.799,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4889,
+      "auto_label": "offset | positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.3205,
+      "mean_activation": 0.5572,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.691,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_16",
+          "r": 0.583,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.566,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.67,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.413,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": 0.399,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5399,
+      "auto_label": "offset | positive_joint_16 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.2871,
+      "mean_activation": 0.4359,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.681,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.64,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_22",
+          "r": -0.522,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.635,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_12",
+          "r": 0.385,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.381,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6418,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.2854,
+      "mean_activation": 0.2044,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 241,
+      "auto_label": "onset | negative_joint_21 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.2829,
+      "mean_activation": 0.2832,
+      "state_correlations": [
+        {
+          "dim": "joint_21",
+          "r": -0.758,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_19",
+          "r": -0.752,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_9",
+          "r": -0.7,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.746,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.718,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.685,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4246,
+      "auto_label": "positive_joint_14 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.2786,
+      "mean_activation": 0.1909,
+      "state_correlations": [
+        {
+          "dim": "joint_14",
+          "r": 0.512,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_19",
+          "r": -0.501,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_18",
+          "r": -0.473,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.524,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.521,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.486,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4686,
+      "auto_label": "offset | positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.2753,
+      "mean_activation": 0.3522,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.659,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.56,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_22",
+          "r": -0.521,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.634,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.41,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": 0.395,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6782,
+      "auto_label": "negative_joint_20 | drives_torque_23",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.2748,
+      "mean_activation": 0.2464,
+      "state_correlations": [
+        {
+          "dim": "joint_20",
+          "r": -0.751,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_17",
+          "r": -0.658,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.632,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_23",
+          "r": -0.681,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_1",
+          "r": -0.631,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_21",
+          "r": -0.628,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5501,
+      "auto_label": "negative_joint_0 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.2444,
+      "mean_activation": 0.3195,
+      "state_correlations": [
+        {
+          "dim": "joint_0",
+          "r": -0.657,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_10",
+          "r": 0.584,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_2",
+          "r": 0.54,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.626,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_22",
+          "r": 0.607,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_27",
+          "r": -0.594,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7424,
+      "auto_label": "offset | positive_joint_16 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.244,
+      "mean_activation": 0.5858,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.73,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.582,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_17",
+          "r": 0.494,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.602,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.378,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_5",
+          "r": -0.373,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1415,
+      "auto_label": "offset | positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.2414,
+      "mean_activation": 0.5698,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.656,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.517,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_22",
+          "r": -0.475,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.632,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.424,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_24",
+          "r": -0.367,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5449,
+      "auto_label": "negative_joint_23 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.2355,
+      "mean_activation": 0.3333,
+      "state_correlations": [
+        {
+          "dim": "joint_23",
+          "r": -0.701,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_1",
+          "r": 0.562,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_11",
+          "r": 0.482,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": -0.518,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.452,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_6",
+          "r": -0.407,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1290,
+      "auto_label": "positive_joint_16 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.23,
+      "mean_activation": 0.3766,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.64,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.522,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_22",
+          "r": -0.42,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.52,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_11",
+          "r": -0.351,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_5",
+          "r": -0.311,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6419,
+      "auto_label": "onset | negative_joint_21 | drives_torque_18",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.2203,
+      "mean_activation": 0.2036,
+      "state_correlations": [
+        {
+          "dim": "joint_21",
+          "r": -0.68,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_19",
+          "r": -0.654,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_22",
+          "r": 0.553,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.556,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.534,
+          "direction": "negative"
+        },
+        {
+          "dim": "action_dim_26",
+          "r": 0.531,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3133,
+      "auto_label": "offset | positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.203,
+      "mean_activation": 0.41,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.603,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_22",
+          "r": -0.439,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.436,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.594,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.384,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_24",
+          "r": -0.363,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3214,
+      "auto_label": "onset | negative_joint_19 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.1962,
+      "mean_activation": 0.1827,
+      "state_correlations": [
+        {
+          "dim": "joint_19",
+          "r": -0.698,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_21",
+          "r": -0.659,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_9",
+          "r": -0.565,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.663,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.626,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.561,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1930,
+      "auto_label": "onset | negative_joint_19 | drives_torque_18",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.1949,
+      "mean_activation": 0.1963,
+      "state_correlations": [
+        {
+          "dim": "joint_19",
+          "r": -0.658,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_21",
+          "r": -0.644,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_22",
+          "r": 0.633,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.65,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": 0.596,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_12",
+          "r": -0.512,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 29,
+      "auto_label": "negative_joint_23 | drives_torque_0",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1915,
+      "mean_activation": 0.1913,
+      "state_correlations": [
+        {
+          "dim": "joint_23",
+          "r": -0.541,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_5",
+          "r": 0.491,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_11",
+          "r": 0.462,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_0",
+          "r": -0.429,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.413,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_9",
+          "r": 0.413,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2328,
+      "auto_label": "negative_joint_23 | drives_torque_3",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1852,
+      "mean_activation": 0.2277,
+      "state_correlations": [
+        {
+          "dim": "joint_23",
+          "r": -0.546,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_5",
+          "r": 0.545,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_11",
+          "r": 0.528,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_3",
+          "r": 0.481,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.462,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.429,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3197,
+      "auto_label": "negative_joint_0 | drives_action_dim_27",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1776,
+      "mean_activation": 0.2571,
+      "state_correlations": [
+        {
+          "dim": "joint_0",
+          "r": -0.644,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_6",
+          "r": 0.491,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_2",
+          "r": 0.484,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_27",
+          "r": -0.558,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_9",
+          "r": 0.556,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_22",
+          "r": 0.526,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 148,
+      "auto_label": "positive_joint_16 | drives_torque_14",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1759,
+      "mean_activation": 0.3043,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.639,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_19",
+          "r": 0.449,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_2",
+          "r": -0.441,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_14",
+          "r": -0.44,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.405,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_3",
+          "r": 0.353,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5217,
+      "auto_label": "negative_joint_20 | drives_torque_1",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1577,
+      "mean_activation": 0.2338,
+      "state_correlations": [
+        {
+          "dim": "joint_20",
+          "r": -0.806,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.524,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_17",
+          "r": -0.505,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_1",
+          "r": -0.627,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_23",
+          "r": -0.624,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_21",
+          "r": -0.537,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7523,
+      "auto_label": "positive_joint_11 | drives_torque_3",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1564,
+      "mean_activation": 0.2561,
+      "state_correlations": [
+        {
+          "dim": "joint_11",
+          "r": 0.603,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_3",
+          "r": 0.535,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_7",
+          "r": 0.469,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_3",
+          "r": 0.473,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_14",
+          "r": -0.387,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.358,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4690,
+      "auto_label": "offset | positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.1539,
+      "mean_activation": 0.3205,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.556,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.418,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_22",
+          "r": -0.381,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.526,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.384,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_24",
+          "r": -0.35,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7771,
+      "auto_label": "positive_joint_1 | drives_torque_3",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1526,
+      "mean_activation": 0.2753,
+      "state_correlations": [
+        {
+          "dim": "joint_1",
+          "r": 0.506,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_11",
+          "r": 0.487,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_7",
+          "r": 0.424,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_3",
+          "r": 0.467,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": -0.426,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_14",
+          "r": -0.426,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2250,
+      "auto_label": "positive_joint_15 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1514,
+      "mean_activation": 0.238,
+      "state_correlations": [
+        {
+          "dim": "joint_15",
+          "r": 0.507,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_23",
+          "r": -0.505,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_5",
+          "r": 0.496,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.704,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.401,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_7",
+          "r": 0.4,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8032,
+      "auto_label": "positive_joint_22 | drives_torque_18",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1488,
+      "mean_activation": 0.2485,
+      "state_correlations": [
+        {
+          "dim": "joint_22",
+          "r": 0.492,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": -0.4,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_13",
+          "r": -0.377,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.613,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": 0.554,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_15",
+          "r": 0.448,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2332,
+      "auto_label": "negative_joint_10 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1467,
+      "mean_activation": 0.2134,
+      "state_correlations": [
+        {
+          "dim": "joint_10",
+          "r": -0.369,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.318,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4887,
+      "auto_label": "negative_joint_1 | drives_torque_18",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1429,
+      "mean_activation": 0.2608,
+      "state_correlations": [
+        {
+          "dim": "joint_1",
+          "r": -0.495,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_0",
+          "r": -0.401,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_2",
+          "r": 0.396,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.482,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_7",
+          "r": 0.481,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": 0.473,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7285,
+      "auto_label": "positive_joint_5 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1391,
+      "mean_activation": 0.1811,
+      "state_correlations": [
+        {
+          "dim": "joint_5",
+          "r": 0.496,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_4",
+          "r": 0.473,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_23",
+          "r": -0.446,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.546,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.358,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_1",
+          "r": 0.308,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4037,
+      "auto_label": "offset | positive_joint_16 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.1391,
+      "mean_activation": 0.3254,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.502,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.495,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.418,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.466,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.322,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 705,
+      "auto_label": "positive_joint_4 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1383,
+      "mean_activation": 0.2489,
+      "state_correlations": [
+        {
+          "dim": "joint_4",
+          "r": 0.475,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_0",
+          "r": -0.461,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_15",
+          "r": 0.456,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.742,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_17",
+          "r": 0.43,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_27",
+          "r": -0.419,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6151,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1349,
+      "mean_activation": 0.1821,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6290,
+      "auto_label": "negative_joint_23 | drives_torque_2",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.134,
+      "mean_activation": 0.2239,
+      "state_correlations": [
+        {
+          "dim": "joint_23",
+          "r": -0.477,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_1",
+          "r": 0.355,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_2",
+          "r": -0.395,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2510,
+      "auto_label": "onset | negative_joint_20 | drives_torque_1",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.1307,
+      "mean_activation": 0.2567,
+      "state_correlations": [
+        {
+          "dim": "joint_20",
+          "r": -0.861,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.565,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_17",
+          "r": -0.551,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_1",
+          "r": -0.649,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_23",
+          "r": -0.62,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_21",
+          "r": -0.554,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4001,
+      "auto_label": "offset | positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.1302,
+      "mean_activation": 0.3117,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.371,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.36,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_12",
+          "r": 0.356,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.359,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4533,
+      "auto_label": "positive_joint_5 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1298,
+      "mean_activation": 0.2461,
+      "state_correlations": [
+        {
+          "dim": "joint_5",
+          "r": 0.504,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_23",
+          "r": -0.476,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_4",
+          "r": 0.448,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.663,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_1",
+          "r": 0.378,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.366,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2580,
+      "auto_label": "onset | negative_joint_20 | drives_torque_23",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.1226,
+      "mean_activation": 0.1757,
+      "state_correlations": [
+        {
+          "dim": "joint_20",
+          "r": -0.757,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.514,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_17",
+          "r": -0.5,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_23",
+          "r": -0.582,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_1",
+          "r": -0.569,
+          "direction": "negative"
+        },
+        {
+          "dim": "action_dim_25",
+          "r": -0.501,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1033,
+      "auto_label": "positive_joint_13 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1226,
+      "mean_activation": 0.2354,
+      "state_correlations": [
+        {
+          "dim": "joint_13",
+          "r": 0.451,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_5",
+          "r": 0.441,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_4",
+          "r": 0.427,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.618,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_1",
+          "r": 0.359,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_0",
+          "r": -0.343,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6276,
+      "auto_label": "negative_joint_0 | drives_action_dim_27",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1205,
+      "mean_activation": 0.206,
+      "state_correlations": [
+        {
+          "dim": "joint_0",
+          "r": -0.567,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_6",
+          "r": 0.376,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": -0.369,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_27",
+          "r": -0.516,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_17",
+          "r": 0.481,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_22",
+          "r": 0.479,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7554,
+      "auto_label": "onset | negative_joint_19 | drives_action_dim_26",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.1184,
+      "mean_activation": 0.1639,
+      "state_correlations": [
+        {
+          "dim": "joint_19",
+          "r": -0.417,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_21",
+          "r": -0.384,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_26",
+          "r": 0.571,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_16",
+          "r": -0.466,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_20",
+          "r": -0.344,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4893,
+      "auto_label": "positive_joint_10 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1163,
+      "mean_activation": 0.173,
+      "state_correlations": [
+        {
+          "dim": "joint_10",
+          "r": 0.41,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_15",
+          "r": 0.396,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_0",
+          "r": -0.359,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.514,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_7",
+          "r": 0.404,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_22",
+          "r": 0.381,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4759,
+      "auto_label": "offset | positive_joint_17 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.115,
+      "mean_activation": 0.3103,
+      "state_correlations": [
+        {
+          "dim": "joint_17",
+          "r": 0.462,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_18",
+          "r": 0.413,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.392,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.424,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5989,
+      "auto_label": "offset | positive_joint_12 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.1087,
+      "mean_activation": 0.2451,
+      "state_correlations": [
+        {
+          "dim": "joint_12",
+          "r": 0.386,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.383,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.352,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.31,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1792,
+      "auto_label": "positive_joint_22 | drives_torque_18",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1078,
+      "mean_activation": 0.2216,
+      "state_correlations": [
+        {
+          "dim": "joint_22",
+          "r": 0.412,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": -0.369,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.483,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": 0.451,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_7",
+          "r": 0.392,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7466,
+      "auto_label": "positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.1057,
+      "mean_activation": 0.2876,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.38,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.333,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.305,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3512,
+      "auto_label": "offset | positive_joint_16 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.1019,
+      "mean_activation": 0.2662,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.49,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.355,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.377,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3458,
+      "auto_label": "positive_joint_11",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0977,
+      "mean_activation": 0.3446,
+      "state_correlations": [
+        {
+          "dim": "joint_11",
+          "r": 0.405,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.35,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2978,
+      "auto_label": "positive_joint_2 | drives_torque_7",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0947,
+      "mean_activation": 0.2307,
+      "state_correlations": [
+        {
+          "dim": "joint_2",
+          "r": 0.45,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": -0.447,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_10",
+          "r": 0.415,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_7",
+          "r": 0.439,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_27",
+          "r": -0.435,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_15",
+          "r": 0.411,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3104,
+      "auto_label": "positive_joint_2 | drives_action_dim_27",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0934,
+      "mean_activation": 0.209,
+      "state_correlations": [
+        {
+          "dim": "joint_2",
+          "r": 0.485,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": -0.466,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_10",
+          "r": 0.463,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "action_dim_27",
+          "r": -0.441,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_7",
+          "r": 0.423,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_22",
+          "r": 0.417,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1590,
+      "auto_label": "offset | positive_joint_8 | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0926,
+      "mean_activation": 0.285,
+      "state_correlations": [
+        {
+          "dim": "joint_8",
+          "r": 0.418,
+          "direction": "positive"
+        },
+        {
+          "dim": "episode_phase",
+          "r": 0.412,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.386,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1786,
+      "auto_label": "drives_torque_4",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0909,
+      "mean_activation": 0.2345,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.321,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1684,
+      "auto_label": "negative_joint_23 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0863,
+      "mean_activation": 0.1654,
+      "state_correlations": [
+        {
+          "dim": "joint_23",
+          "r": -0.403,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_5",
+          "r": 0.372,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.454,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4024,
+      "auto_label": "offset | positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.085,
+      "mean_activation": 0.253,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.401,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_8",
+          "r": 0.388,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.379,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5002,
+      "auto_label": "positive_episode_phase | drives_torque_4",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0833,
+      "mean_activation": 0.237,
+      "state_correlations": [
+        {
+          "dim": "episode_phase",
+          "r": 0.352,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_4",
+          "r": -0.356,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6682,
+      "auto_label": "onset | negative_joint_20 | drives_torque_1",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.0829,
+      "mean_activation": 0.1743,
+      "state_correlations": [
+        {
+          "dim": "joint_20",
+          "r": -0.635,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_17",
+          "r": -0.439,
+          "direction": "negative"
+        },
+        {
+          "dim": "episode_phase",
+          "r": -0.424,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_1",
+          "r": -0.465,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_23",
+          "r": -0.457,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_21",
+          "r": -0.436,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3226,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0765,
+      "mean_activation": 0.2318,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3094,
+      "auto_label": "positive_joint_2 | drives_torque_7",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0744,
+      "mean_activation": 0.2001,
+      "state_correlations": [
+        {
+          "dim": "joint_2",
+          "r": 0.434,
+          "direction": "positive"
+        },
+        {
+          "dim": "joint_1",
+          "r": -0.412,
+          "direction": "negative"
+        },
+        {
+          "dim": "joint_10",
+          "r": 0.399,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_7",
+          "r": 0.411,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_27",
+          "r": -0.409,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_22",
+          "r": 0.393,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4205,
+      "auto_label": "drives_torque_9",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.074,
+      "mean_activation": 0.1798,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.396,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4813,
+      "auto_label": "negative_joint_20 | drives_torque_1",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0727,
+      "mean_activation": 0.1831,
+      "state_correlations": [
+        {
+          "dim": "joint_20",
+          "r": -0.638,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_1",
+          "r": -0.45,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_23",
+          "r": -0.379,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_10",
+          "r": -0.347,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5386,
+      "auto_label": "drives_torque_18",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0638,
+      "mean_activation": 0.1811,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.338,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2924,
+      "auto_label": "drives_torque_3",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0592,
+      "mean_activation": 0.2217,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_3",
+          "r": 0.377,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6629,
+      "auto_label": "drives_action_dim_27",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0562,
+      "mean_activation": 0.223,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "action_dim_27",
+          "r": -0.326,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_22",
+          "r": 0.303,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_7",
+          "r": 0.301,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3367,
+      "auto_label": "positive_joint_15 | drives_torque_9",
+      "confidence": "high",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0562,
+      "mean_activation": 0.1724,
+      "state_correlations": [
+        {
+          "dim": "joint_15",
+          "r": 0.352,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.305,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3093,
+      "auto_label": "drives_action_dim_24",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0558,
+      "mean_activation": 0.201,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "action_dim_24",
+          "r": -0.322,
+          "direction": "negative"
+        },
+        {
+          "dim": "torque_8",
+          "r": 0.316,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3634,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0554,
+      "mean_activation": 0.1882,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4306,
+      "auto_label": "drives_torque_7",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0554,
+      "mean_activation": 0.1985,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_7",
+          "r": 0.31,
+          "direction": "positive"
+        },
+        {
+          "dim": "action_dim_24",
+          "r": -0.303,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2302,
+      "auto_label": "positive_joint_16",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.055,
+      "mean_activation": 0.2429,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.456,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4526,
+      "auto_label": "unlabelled",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0537,
+      "mean_activation": 0.1821,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 521,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0533,
+      "mean_activation": 0.3039,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 967,
+      "auto_label": "drives_torque_18",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0529,
+      "mean_activation": 0.171,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.324,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2206,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0512,
+      "mean_activation": 0.26,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3234,
+      "auto_label": "onset | negative_joint_19 | drives_torque_18",
+      "confidence": "high",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.0503,
+      "mean_activation": 0.1437,
+      "state_correlations": [
+        {
+          "dim": "joint_19",
+          "r": -0.356,
+          "direction": "negative"
+        }
+      ],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.327,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 289,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0499,
+      "mean_activation": 0.2319,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1273,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0495,
+      "mean_activation": 0.1443,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 623,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0486,
+      "mean_activation": 0.1588,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6367,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0486,
+      "mean_activation": 0.2383,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3721,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0474,
+      "mean_activation": 0.277,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8030,
+      "auto_label": "positive_joint_16",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0469,
+      "mean_activation": 0.2247,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.408,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3089,
+      "auto_label": "drives_torque_18",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0461,
+      "mean_activation": 0.1789,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_18",
+          "r": 0.379,
+          "direction": "positive"
+        },
+        {
+          "dim": "torque_2",
+          "r": 0.325,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5505,
+      "auto_label": "drives_torque_9",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0452,
+      "mean_activation": 0.1621,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.306,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7941,
+      "auto_label": "drives_torque_10",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0436,
+      "mean_activation": 0.2377,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_10",
+          "r": -0.386,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1120,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0419,
+      "mean_activation": 0.2051,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1173,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0406,
+      "mean_activation": 0.1596,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5183,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0406,
+      "mean_activation": 0.2271,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2996,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0406,
+      "mean_activation": 0.2332,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5773,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0397,
+      "mean_activation": 0.1816,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7317,
+      "auto_label": "offset | positive_joint_16",
+      "confidence": "medium",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0376,
+      "mean_activation": 0.2425,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.354,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 435,
+      "auto_label": "positive_joint_16",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0376,
+      "mean_activation": 0.2774,
+      "state_correlations": [
+        {
+          "dim": "joint_16",
+          "r": 0.393,
+          "direction": "positive"
+        }
+      ],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3181,
+      "auto_label": "offset | drives_torque_10",
+      "confidence": "medium",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0368,
+      "mean_activation": 0.2224,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_10",
+          "r": -0.336,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6505,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0364,
+      "mean_activation": 0.2613,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6415,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0355,
+      "mean_activation": 0.2276,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4006,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.033,
+      "mean_activation": 0.2203,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2963,
+      "auto_label": "drives_action_dim_24",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0304,
+      "mean_activation": 0.1928,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "action_dim_24",
+          "r": -0.393,
+          "direction": "negative"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6785,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0304,
+      "mean_activation": 0.2047,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7797,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "sustained",
+      "geometric_label": null,
+      "firing_rate": 0.0296,
+      "mean_activation": 0.1914,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2029,
+      "auto_label": "onset",
+      "confidence": "low",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.0288,
+      "mean_activation": 0.1427,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5547,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0288,
+      "mean_activation": 0.2367,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2326,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0271,
+      "mean_activation": 0.1616,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7921,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0271,
+      "mean_activation": 0.2707,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2090,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0266,
+      "mean_activation": 0.1942,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4675,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0258,
+      "mean_activation": 0.2691,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4956,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0258,
+      "mean_activation": 0.2805,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7568,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0254,
+      "mean_activation": 0.2793,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4957,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0249,
+      "mean_activation": 0.2032,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5767,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0241,
+      "mean_activation": 0.1514,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4670,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0237,
+      "mean_activation": 0.1579,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7351,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0233,
+      "mean_activation": 0.2318,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4435,
+      "auto_label": "onset",
+      "confidence": "low",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.0228,
+      "mean_activation": 0.1422,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1149,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0228,
+      "mean_activation": 0.2016,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2604,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0224,
+      "mean_activation": 0.2006,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4545,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.022,
+      "mean_activation": 0.2228,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3646,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.022,
+      "mean_activation": 0.2336,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5849,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0207,
+      "mean_activation": 0.2,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4747,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0207,
+      "mean_activation": 0.1809,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1908,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0203,
+      "mean_activation": 0.2352,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5496,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0203,
+      "mean_activation": 0.1778,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 557,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0199,
+      "mean_activation": 0.2595,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7395,
+      "auto_label": "drives_torque_9",
+      "confidence": "medium",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0199,
+      "mean_activation": 0.1813,
+      "state_correlations": [],
+      "action_correlations": [
+        {
+          "dim": "torque_9",
+          "r": 0.313,
+          "direction": "positive"
+        }
+      ],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1052,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0199,
+      "mean_activation": 0.1696,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1934,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0199,
+      "mean_activation": 0.2513,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1452,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0195,
+      "mean_activation": 0.1462,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3602,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0195,
+      "mean_activation": 0.1946,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6502,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0195,
+      "mean_activation": 0.2199,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2391,
+      "auto_label": "onset",
+      "confidence": "low",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.019,
+      "mean_activation": 0.1417,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4214,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0182,
+      "mean_activation": 0.1604,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1659,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0182,
+      "mean_activation": 0.1758,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5258,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0178,
+      "mean_activation": 0.1938,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3178,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0173,
+      "mean_activation": 0.1341,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6114,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0173,
+      "mean_activation": 0.1653,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2254,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0173,
+      "mean_activation": 0.26,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8113,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0169,
+      "mean_activation": 0.1675,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2627,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0169,
+      "mean_activation": 0.1673,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7562,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0165,
+      "mean_activation": 0.1487,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2196,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0165,
+      "mean_activation": 0.2112,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2678,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0165,
+      "mean_activation": 0.1474,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5458,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0161,
+      "mean_activation": 0.1708,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 134,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0161,
+      "mean_activation": 0.2679,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6401,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0161,
+      "mean_activation": 0.2212,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1457,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0161,
+      "mean_activation": 0.1798,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6764,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0156,
+      "mean_activation": 0.1799,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5250,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0156,
+      "mean_activation": 0.1911,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4901,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0152,
+      "mean_activation": 0.141,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7180,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0152,
+      "mean_activation": 0.3194,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4164,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0152,
+      "mean_activation": 0.2222,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6157,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0148,
+      "mean_activation": 0.1334,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4034,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0148,
+      "mean_activation": 0.1686,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 343,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0148,
+      "mean_activation": 0.1602,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2741,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0148,
+      "mean_activation": 0.1912,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5263,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0148,
+      "mean_activation": 0.1592,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 4402,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0148,
+      "mean_activation": 0.1772,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7082,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0148,
+      "mean_activation": 0.2026,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1399,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0144,
+      "mean_activation": 0.195,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3495,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0144,
+      "mean_activation": 0.2062,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7532,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.014,
+      "mean_activation": 0.2657,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 8101,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.014,
+      "mean_activation": 0.1828,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7746,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0135,
+      "mean_activation": 0.2868,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6478,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0135,
+      "mean_activation": 0.1742,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7658,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0135,
+      "mean_activation": 0.2291,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6982,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0135,
+      "mean_activation": 0.1293,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6498,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0135,
+      "mean_activation": 0.1914,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5178,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0131,
+      "mean_activation": 0.1749,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6136,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0131,
+      "mean_activation": 0.2916,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 798,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0131,
+      "mean_activation": 0.1472,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1163,
+      "auto_label": "onset",
+      "confidence": "low",
+      "temporal_profile": "onset",
+      "geometric_label": null,
+      "firing_rate": 0.0131,
+      "mean_activation": 0.1731,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 7012,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0131,
+      "mean_activation": 0.243,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2933,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0127,
+      "mean_activation": 0.213,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 1203,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0127,
+      "mean_activation": 0.1784,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 446,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0127,
+      "mean_activation": 0.2592,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 5583,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0127,
+      "mean_activation": 0.2393,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 2526,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0127,
+      "mean_activation": 0.2356,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 905,
+      "auto_label": "offset",
+      "confidence": "low",
+      "temporal_profile": "offset",
+      "geometric_label": null,
+      "firing_rate": 0.0127,
+      "mean_activation": 0.2919,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 6074,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "transient",
+      "geometric_label": null,
+      "firing_rate": 0.0127,
+      "mean_activation": 0.149,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    },
+    {
+      "neuron_id": 3065,
+      "auto_label": "rare_event",
+      "confidence": "low",
+      "temporal_profile": "sustained",
+      "geometric_label": null,
+      "firing_rate": 0.0123,
+      "mean_activation": 0.174,
+      "state_correlations": [],
+      "action_correlations": [],
+      "human_label": null,
+      "verified_causal": false
+    }
+  ]
+}

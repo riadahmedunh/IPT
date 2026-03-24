@@ -1,0 +1,741 @@
+\documentclass[11pt,a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+% ── Colours ───────────────────────────────────────────────────────────────────
+\definecolor{codeblue}{RGB}{30,100,180}
+\definecolor{codegray}{RGB}{100,100,100}
+\definecolor{codegreen}{RGB}{30,140,60}
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{accent}{RGB}{0,90,170}
+\definecolor{highlight}{RGB}{220,50,50}
+
+% ── Code listings ─────────────────────────────────────────────────────────────
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codeblue}\bfseries,
+    commentstyle=\color{codegreen}\itshape,
+    stringstyle=\color{highlight},
+    numbers=none,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    framesep=4pt,
+    rulecolor=\color{gray!30},
+    xleftmargin=8pt,
+    xrightmargin=4pt,
+    aboveskip=8pt,
+    belowskip=4pt,
+    showstringspaces=false,
+    tabsize=2,
+}
+
+% ── Headers ───────────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gray}{IPT — Interpretable Policy Thinking}}
+\fancyhead[R]{\small\textcolor{gray}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Section style ─────────────────────────────────────────────────────────────
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{accent!80!black}}{}{0em}{}
+
+% ── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    citecolor=accent,
+    pdfauthor={IPT Team},
+    pdftitle={IPT Pipeline — Technical Documentation},
+}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries\color{accent} IPT\par}
+    \vspace{0.5em}
+    {\LARGE Interpretable Policy Thinking\par}
+    \vspace{1em}
+    \rule{0.6\textwidth}{1pt}\par
+    \vspace{1.5em}
+    {\large Technical Pipeline Documentation\par}
+    \vspace{0.5em}
+    {\normalsize From Expert Demonstration Collection to Policy Interpretation\par}
+    \vspace{3cm}
+    {\large\bfseries Pipeline Overview\par}
+    \vspace{1.5em}
+
+    % Pipeline diagram
+    \begin{tikzpicture}[
+        node distance=1.3cm,
+        box/.style={rectangle, rounded corners=4pt, draw=accent, fill=accent!8,
+                    minimum width=3.8cm, minimum height=1cm,
+                    text centered, font=\small\bfseries},
+        arr/.style={-{Stealth[length=6pt]}, thick, color=accent!70},
+        label/.style={font=\scriptsize\itshape, color=gray},
+    ]
+        \node[box] (demo)  {1. Demo Collection};
+        \node[box, right=1.8cm of demo]  (zarr)   {2. Zarr Conversion};
+        \node[box, right=1.8cm of zarr]  (policy) {3. Policy Training};
+        \node[box, below=1.4cm of policy] (sae)   {4. SAE Training};
+        \node[box, left=1.8cm of sae]    (think)  {5. Thinking Extraction};
+        \node[box, left=1.8cm of think]  (label)  {6. Neuron Labelling};
+        \node[box, below=1.4cm of label] (vis)    {7. Visualisation};
+
+        \draw[arr] (demo)   -- node[above,label]{HDF5} (zarr);
+        \draw[arr] (zarr)   -- node[above,label]{.zarr} (policy);
+        \draw[arr] (policy) -- node[right,label]{.ckpt} (sae);
+        \draw[arr] (sae)    -- node[above,label]{sae\_best.pt} (think);
+        \draw[arr] (think)  -- node[above,label]{profile.json} (label);
+        \draw[arr] (label)  -- node[right,label]{labels.json} (vis);
+        \draw[arr] (policy.south) .. controls +(0,-1.5) and +(0,1.5) .. (vis.north)
+            node[midway, right, label]{.ckpt};
+    \end{tikzpicture}
+
+    \vfill
+    {\small\color{gray} Environments: MetaWorld $\cdot$ Adroit $\cdot$ Robosuite\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+
+\textbf{IPT (Interpretable Policy Thinking)} is a framework for training
+robot manipulation policies based on 3D point-cloud observations and then
+automatically extracting and visualising the internal representations the
+policy develops. The goal is to make black-box neural policies interpretable
+by probing their latent space with a Sparse Autoencoder (SAE), which
+decomposes the policy's feature space into a large dictionary of
+monosemantic concepts.
+
+The pipeline operates in three broad stages:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Data Collection \& Policy Training}: A scripted expert policy
+          generates demonstration trajectories, which are converted into a
+          compact zarr dataset and used to train a Conditional Flow Matching
+          (CFM) policy with a PointNet encoder.
+
+    \item \textbf{SAE Probing}: The frozen encoder's activations across all
+          demonstration frames are extracted, and a TopK Sparse Autoencoder is
+          trained to reconstruct them in a high-dimensional sparse latent space
+          (8192 dimensions, 32 active per frame). Each dimension corresponds to
+          a potentially monosemantic "concept".
+
+    \item \textbf{Interpretation \& Visualisation}: The SAE dimensions are
+          automatically labelled by correlating their activations with robot
+          state and action signals. A temporal thinking profile is extracted,
+          segmenting the trajectory into behavioural phases. A diagnostic video
+          visualises the policy's thinking frame by frame.
+\end{enumerate}
+
+\subsection{Supported Environments}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llcccc}
+\toprule
+\textbf{env-type} & \textbf{Robot} & \textbf{State dim} & \textbf{Action dim}
+    & \textbf{Views} & \textbf{Example tasks} \\
+\midrule
+\texttt{metaworld} & Sawyer arm & 4 & 4 & 1
+    & door-open, drawer-open, pick-place \\
+\texttt{adroit}    & Adroit Hand & 24 & 24 & 1
+    & door, hammer, pen, relocate \\
+\texttt{robosuite} & Franka Panda & 21 & 7 & 2
+    & Lift, PickPlace, NutAssembly \\
+\bottomrule
+\end{tabular}
+\caption{Supported robot environments.}
+\end{table}
+
+% =============================================================================
+\section{Stage 1: Expert Demonstration Collection}
+% =============================================================================
+
+\subsection{Overview}
+
+Demonstrations are generated using scripted expert policies that are
+task-specific. For MetaWorld, the built-in \texttt{ENV\_POLICY\_MAP} provides
+a hard-coded expert for every task. The demonstration collector:
+
+\begin{enumerate}[leftmargin=*]
+    \item Instantiates the MuJoCo simulation environment.
+    \item Runs the expert policy for up to a configurable number of steps.
+    \item \textbf{Only saves successful rollouts} — episodes where the task
+          reward reaches the success threshold.
+    \item Renders RGB images and depth maps from one or more named cameras,
+          unprojecting depth to 3D coloured point clouds
+          $(x, y, z, r, g, b)$.
+    \item Writes all data to an HDF5 file with the structure:
+          \texttt{data/episode\_N/obs/\{camera\}/\{rgb,pointcloud\}}.
+\end{enumerate}
+
+\subsection{Point Cloud Generation}
+
+Each camera produces a point cloud as follows. Given an RGB image
+$I \in \mathbb{R}^{H \times W \times 3}$, a depth buffer
+$D \in \mathbb{R}^{H \times W}$ (in metres), and the camera intrinsic matrix
+$K$, each pixel $(u, v)$ is unprojected to 3D world coordinates:
+
+\begin{equation}
+    \mathbf{p} = R^{-1} \left( K^{-1}
+    \begin{pmatrix} u \\ v \\ 1 \end{pmatrix}
+    D(u,v) - \mathbf{t} \right)
+\end{equation}
+
+where $R$, $\mathbf{t}$ are the camera extrinsic rotation and translation.
+The resulting point cloud $\{(\mathbf{p}_i, \mathbf{c}_i)\}$ pairs 3D
+positions with the corresponding RGB colour from the image.
+
+\subsection{Command}
+
+\begin{lstlisting}[language=bash]
+cd IPT_3d/env/Metaworld
+
+python generate_metaworld_demos.py \
+    --task     door-open-v3 \
+    --n-demos  100 \
+    --cameras  topview \
+    --output   demos/door-open-v3_topview_100demos.hdf5
+\end{lstlisting}
+
+Available cameras: \texttt{corner}, \texttt{corner2}, \texttt{corner3},
+\texttt{corner4}, \texttt{topview}, \texttt{behindGripper},
+\texttt{gripperPOV}.
+
+\subsection{HDF5 Output Structure}
+
+\begin{lstlisting}
+data/
+  episode_0/
+    obs/
+      topview/
+        rgb:        (T, 224, 224, 3) uint8
+        pointcloud: (T, 8192, 6) float32  # xyz + rgb
+      hand_pos:     (T, 3)   float32
+      gripper:      (T, 1)   float32
+      obj_pos:      (T, 3)   float32
+      state:        (T, 39)  float32
+    action:         (T, 4)   float32
+  episode_1/
+    ...
+\end{lstlisting}
+
+% =============================================================================
+\section{Stage 2: Zarr Dataset Conversion}
+% =============================================================================
+
+\subsection{Overview}
+
+The HDF5 demonstration file is converted to a \textbf{zarr} dataset, which
+provides fast chunked random access for the policy dataloader. The conversion
+is driven by a YAML configuration file that specifies which HDF5 keys to
+extract, how to concatenate them into \texttt{agent\_pos}, and how many points
+to sample per point cloud.
+
+\subsection{Command}
+
+\begin{lstlisting}[language=bash]
+python create_zarr.py \
+    --config  config/metaworld.yaml \
+    --hdf5    IPT_3d/env/Metaworld/demos/door-open-v3_topview_100demos.hdf5 \
+    --output  zarr/metaworld_door-open-v3.zarr \
+    --task    door-open-v3
+\end{lstlisting}
+
+\subsection{Zarr Output Structure}
+
+\begin{lstlisting}
+zarr/metaworld_door-open-v3.zarr/
+  data/
+    point_cloud:  (N_total, 1024, 6)  float32   # subsampled
+    agent_pos:    (N_total, 4)        float32   # hand_pos + gripper
+    action:       (N_total, 4)        float32
+  meta/
+    episode_ends: (N_episodes,)       int64     # cumulative frame counts
+\end{lstlisting}
+
+The point cloud is subsampled from 8192 to 1024 points per frame using
+Farthest Point Sampling (FPS) to reduce memory and compute.
+
+% =============================================================================
+\section{Stage 3: Policy Training}
+% =============================================================================
+
+\subsection{Architecture}
+
+The policy is a \textbf{Conditional Flow Matching (CFM)} model with a
+PointNet-based observation encoder. The full architecture is:
+
+\begin{description}[leftmargin=2em]
+    \item[\textbf{Observation Encoder (PointNet MLP)}]
+        Takes a point cloud $(N, 6)$ and a low-dimensional state vector,
+        producing a fixed-dimension feature vector $\mathbf{z} \in \mathbb{R}^{128}$.
+
+    \item[\textbf{Conditional UNet}]
+        A 1D UNet over the action prediction horizon $T_h$, conditioned on the
+        encoder output. Uses FiLM conditioning at each resolution level.
+
+    \item[\textbf{Flow Matching}]
+        The UNet predicts the velocity field of an Ordinary Differential
+        Equation (ODE) that transports noise to the action distribution.
+        During inference, the ODE is integrated using 30 steps.
+\end{description}
+
+\subsubsection*{Flow Matching Objective}
+
+During training, a clean action $\mathbf{a}_1$ and noise $\mathbf{a}_0 \sim
+\mathcal{N}(0, I)$ are interpolated at a random time $t \in [0, 1]$:
+
+\begin{equation}
+    \mathbf{a}_t = (1-t)\,\mathbf{a}_0 + t\,\mathbf{a}_1
+\end{equation}
+
+The model $v_\theta$ is trained to predict the conditional velocity:
+
+\begin{equation}
+    \mathcal{L}_\text{FM} = \mathbb{E}_{t,\mathbf{a}_0,\mathbf{a}_1}
+    \left\| v_\theta(\mathbf{a}_t, t, \mathbf{z}) -
+    (\mathbf{a}_1 - \mathbf{a}_0) \right\|^2
+\end{equation}
+
+\subsection{Hyperparameters}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Prediction horizon $T_h$ & 16 \\
+Observed steps $T_\text{obs}$ & 2 \\
+Action steps per inference & 8 \\
+PointNet output channels & 64 (per view) \\
+Encoder output dim & 128 \\
+UNet down dims & [256, 512, 1024] \\
+Batch size & 32 \\
+Learning rate & $1 \times 10^{-4}$ (AdamW, cosine decay) \\
+ODE steps at inference & 30 \\
+Training epochs & 400 \\
+\bottomrule
+\end{tabular}
+\caption{Default training hyperparameters for MetaWorld.}
+\end{table}
+
+\subsection{Command}
+
+\begin{lstlisting}[language=bash]
+cd IPT_3d/policy
+
+python train_cfm_flowpolicy.py \
+    --config  config/metaworld_door_open_v3.yaml \
+    --zarr    ../../zarr/metaworld_door-open-v3.zarr \
+    --output  ../../outputs/metaworld_door_open_v3 \
+    --epochs  400 \
+    --device  cuda
+\end{lstlisting}
+
+Checkpoints are saved to \texttt{outputs/<task>/checkpoints/}. The
+best checkpoint is selected by training loss or evaluation score.
+
+% =============================================================================
+\section{Stage 4: SAE Analysis Pipeline}
+% =============================================================================
+
+The four-step SAE pipeline is orchestrated by \texttt{run\_thinking\_pipeline.sh}:
+
+\begin{lstlisting}[language=bash]
+bash run_thinking_pipeline.sh \
+    --zarr       zarr/metaworld_door-open-v3.zarr \
+    --ckpt       outputs/metaworld_door_open_v3/checkpoints/best.ckpt \
+    --output     analysis/metaworld_door_open_v3 \
+    --env-type   metaworld \
+    --sae-epochs 200 \
+    --device     cuda
+\end{lstlisting}
+
+\subsection{Step 1: Extract Encoder Activations}
+
+\textbf{Script:} \texttt{extract\_sae\_activations.py}
+
+The frozen policy encoder is run over the entire zarr dataset in batches.
+For each frame $t$, the encoder maps
+$(PC_t, \mathbf{s}_t) \mapsto \mathbf{h}_t \in \mathbb{R}^{128}$.
+All $N$ feature vectors are stacked and saved:
+
+\begin{equation}
+    H = \begin{pmatrix} \mathbf{h}_1 \\ \vdots \\ \mathbf{h}_N \end{pmatrix}
+    \in \mathbb{R}^{N \times 128}
+\end{equation}
+
+\textbf{Output:} \texttt{activations.npy} — shape $(N, 128)$
+
+\subsection{Step 2: Train the TopK Sparse Autoencoder}
+
+\textbf{Script:} \texttt{train\_sae.py}
+
+A TopK Sparse Autoencoder is trained on the saved activations
+$H \in \mathbb{R}^{N \times 128}$. The SAE consists of:
+\begin{itemize}[leftmargin=*]
+    \item An \textbf{encoder} $f:\mathbb{R}^{128} \to \mathbb{R}^{8192}$
+          followed by TopK activation (only $k=32$ dimensions are non-zero).
+    \item A \textbf{decoder} $g:\mathbb{R}^{8192} \to \mathbb{R}^{128}$
+          that reconstructs the original features (dictionary learning).
+\end{itemize}
+
+\subsubsection*{Training Objective}
+
+\begin{equation}
+    \mathcal{L} = \underbrace{\| \mathbf{h} - g(\text{Top}_k(f(\mathbf{h}))) \|^2}_{\text{reconstruction}}
+    + \lambda \underbrace{\mathcal{L}_\text{aux}}_{\text{ghost gradient}}
+\end{equation}
+
+The auxiliary loss prevents \textbf{dead neurons} — SAE dimensions that
+never activate. It simulates what the gradient would be if a dormant neuron
+were to activate, encouraging neurons to remain useful.
+
+\subsubsection*{Key Properties}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Sparsity:} Only $k = 32$ of 8192 neurons fire per frame
+          ($0.4\%$ sparsity). This encourages each neuron to correspond to a
+          specific, monosemantic concept.
+    \item \textbf{Overcomplete dictionary:} $d_\text{hidden} = 8192 \gg
+          d_\text{in} = 128$ provides an overcomplete basis for decomposing
+          the policy's representations.
+    \item \textbf{Linear reconstruction:} The decoder is a linear map
+          (no activation), so the decomposition is interpretable as a sum of
+          "concept vectors".
+\end{itemize}
+
+\textbf{Output:} \texttt{sae\_best.pt} (target: val loss $< 0.05$, dead
+neurons $< 5\%$)
+
+\subsection{Step 3: Extract Thinking Profile}
+
+\textbf{Script:} \texttt{extract\_thinking.py}
+
+For each of the $N$ frames, the SAE encodes the feature vector to a sparse
+latent $\mathbf{z}_t \in \mathbb{R}^{8192}$. From this:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Feature activity statistics} are computed: firing rate,
+          mean activation, temporal centroid, and Pearson correlations with
+          every action and state dimension.
+
+    \item \textbf{Temporal phases} are discovered by clustering the per-frame
+          activation patterns into $K$ phases (using K-means on the sparse
+          latents, with normalised timestep as a soft prior). Each phase has a
+          name derived from its dominant features.
+
+    \item \textbf{Neural voting} labels are generated: for each feature, its
+          correlation with each action/state dimension determines a
+          human-readable description (e.g.\ ``Raising arm'', ``Closing
+          gripper'').
+\end{enumerate}
+
+\textbf{Output:} \texttt{thinking\_profile.json}
+
+\subsection{Step 4: Auto-Label SAE Neurons}
+
+\textbf{Script:} \texttt{auto\_label\_sae.py}
+
+Each SAE neuron $i$ is assigned a label by:
+
+\begin{enumerate}[leftmargin=*]
+    \item Computing Pearson correlations $r_{i,d}$ between neuron $i$'s
+          activations and every action/state dimension $d$.
+    \item Sorting dimensions by $|r_{i,d}|$ and formatting the top correlations
+          into a descriptive string, e.g.\
+          \textit{``dx$+$ (r=0.72), dz$-$ (r=0.61): Reaching forward, Lowering arm''}.
+    \item Assigning functional categories (position, gripper, orientation, etc.)
+          based on which state group dominates.
+\end{enumerate}
+
+\textbf{Output:} \texttt{auto\_labels.json} — 200 labelled neurons
+
+% =============================================================================
+\section{Stage 5: Thinking Visualisation}
+% =============================================================================
+
+\subsection{Overview}
+
+The visualisation renders a per-frame diagnostic video using
+\texttt{visualize\_demo\_thinking.py}. For each timestep $t$, a
+multi-panel figure is generated.
+
+\subsection{Video Layout}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+    \draw[thick, color=accent] (0,0) rectangle (12,6);
+
+    % Left column
+    \draw[thick, color=accent!60] (0,3) rectangle (4.5,6);
+    \node[align=center, color=gray] at (2.25,4.5) {Topview RGB\\Camera (HDF5)};
+
+    \draw[thick, color=accent!60] (0,0.5) rectangle (4.5,3);
+    \node[align=center, color=gray] at (2.25, 1.75) {Front-View X-Z\\Point Cloud\\(arm height, $\bigstar$=EEF)};
+
+    % Right column
+    \draw[thick, color=accent!60] (4.5,2.5) rectangle (12,6);
+    \node[align=center, color=gray] at (8.25,4.25) {Top-32 SAE Feature\\Activation Bars\\(sorted by firing time)};
+
+    % Middle row
+    \draw[thick, color=orange!70] (0,0.5) -- (0,-0.5);  % just for spacing
+    \draw[thick, color=accent!60] (0,-0.6) rectangle (12,2.5);
+    \node[align=left, color=gray] at (6, 1.6)
+        {\textbf{THINKING:} Moving toward target $|$ Raising arm $|$ Closing gripper};
+    \node[align=left, color=gray!60] at (6, 1.0)
+        {Phase: approach (20--50\%): arm extends toward door handle};
+    \node[align=left, color=gray!50] at (6, 0.4)
+        {Features: \#42 (0.91): dx+ motion $|$ \#7 (0.78): arm raised $|$ \ldots};
+
+    % Bottom row
+    \draw[thick, color=accent!60] (0,-2.2) rectangle (12,-0.6);
+    \node[align=center, color=gray] at (6,-1.4) {Feature Activation Timeline\\\small(columns=frames, rows=features, colour=activation strength)};
+
+    % Labels
+    \node[color=accent, font=\tiny\bfseries] at (2.25, 5.85) {Panel 1};
+    \node[color=accent, font=\tiny\bfseries] at (2.25, 2.85) {Panel 2};
+    \node[color=accent, font=\tiny\bfseries] at (8.25, 5.85) {Panel 3};
+    \node[color=accent, font=\tiny\bfseries] at (6, 2.35) {Panel 4};
+    \node[color=accent, font=\tiny\bfseries] at (6,-0.75) {Panel 5};
+\end{tikzpicture}
+\caption{Video frame layout. Each frame is 2000$\times$1000 pixels.}
+\label{fig:layout}
+\end{figure}
+
+\begin{description}[leftmargin=2em]
+    \item[\textbf{Panel 1 — Topview RGB Camera:}]
+        The raw RGB image from the HDF5 file, representing the physical camera
+        view used to capture the point cloud. Includes a step counter and
+        gripper state annotation.
+
+    \item[\textbf{Panel 2 — Front-View X-Z Projection:}]
+        The point cloud projected onto the $X$-$Z$ plane, showing horizontal
+        position vs.\ arm height. The yellow star $\bigstar$ marks the
+        end-effector. This view is most informative for perceiving arm raise/
+        lower dynamics, which are invisible from the top-down camera.
+
+    \item[\textbf{Panel 3 — SAE Feature Bars:}]
+        Horizontal bars showing the normalised activation strength of the
+        top-32 SAE features (ranked by firing rate in this episode, sorted
+        by temporal centroid). Colours: \textcolor{highlight}{red} = strong,
+        orange = moderate, blue = weak, dark = silent.
+
+    \item[\textbf{Panel 4 — Neural Voting Narration:}]
+        A text summary of the policy's current "thinking", computed by a neural
+        voting scheme:
+        \begin{equation}
+            \text{vote}_d = \mathbf{z}_t \cdot \text{corr}_d
+            = \sum_{i=1}^{8192} z_{t,i} \cdot r_{i,d}
+        \end{equation}
+        where $r_{i,d}$ is the Pearson correlation between neuron $i$ and
+        action/state dimension $d$. The top-magnitude votes are converted to
+        human-readable labels and deduplicated by category.
+
+    \item[\textbf{Panel 5 — Timeline Heatmap:}]
+        A 2D heatmap of all 32 feature activations over all $T$ frames, with
+        a white cursor at the current timestep. Phase boundaries from
+        \texttt{thinking\_profile.json} are shaded.
+\end{description}
+
+\subsection{Command}
+
+\begin{lstlisting}[language=bash]
+bash run_demo_visualization.sh \
+    --zarr       zarr/metaworld_door-open-v3.zarr \
+    --ckpt       outputs/metaworld_door_open_v3/checkpoints/best.ckpt \
+    --sae-ckpt   analysis/metaworld_door_open_v3/sae_best.pt \
+    --thinking   analysis/metaworld_door_open_v3/thinking_profile.json \
+    --hdf5       IPT_3d/env/Metaworld/demos/door-open-v3_topview_100demos.hdf5 \
+    --episode    0 \
+    --output     analysis/metaworld_door_open_v3/demo_thinking_ep0.mp4 \
+    --env-type   metaworld \
+    --device     cuda \
+    --fps        10
+\end{lstlisting}
+
+% =============================================================================
+\section{Analysis Outputs}
+% =============================================================================
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{File} & \textbf{Shape / Size} & \textbf{Description} \\
+\midrule
+\texttt{activations.npy}      & $(N, 128)$ float32    & Frozen encoder features \\
+\texttt{activations\_meta.json} & —               & Traceability metadata \\
+\texttt{sae\_best.pt}          & $\sim$40 MB           & SAE weights \\
+\texttt{thinking\_profile.json} & —               & Phases + feature statistics \\
+\texttt{auto\_labels.json}     & —               & Neuron labels (200 neurons) \\
+\texttt{demo\_thinking\_ep0.mp4} & 2000$\times$1000, 10fps & Diagnostic video \\
+\bottomrule
+\end{tabular}
+\caption{Analysis outputs per task.}
+\end{table}
+
+% =============================================================================
+\section{Key Design Decisions}
+% =============================================================================
+
+\subsection{Why Sparse Autoencoders?}
+
+Neural networks, especially those trained end-to-end, develop
+\textit{polysemantic} representations — individual neurons respond to
+multiple unrelated concepts due to superposition \cite{elhage2022superposition}.
+SAEs address this by expanding the representation into an overcomplete
+dictionary where each basis direction ideally corresponds to a single
+semantic concept (monosemanticity). This is especially relevant for robot
+policies, where we want to understand concepts like ``arm is above target''
+or ``gripper closing''.
+
+\subsection{TopK vs.\ L1 Sparsity}
+
+Standard SAEs use an L1 penalty on latent activations to encourage sparsity.
+TopK SAEs directly control sparsity by keeping exactly $k$ neurons active
+per forward pass. This has several advantages:
+\begin{itemize}[leftmargin=*]
+    \item Consistent sparsity level guarantees interpretable per-frame
+          analysis (always exactly 32 active concepts).
+    \item Avoids the L1 penalty coefficient tuning problem.
+    \item Ghost-gradient auxiliary loss prevents dead neurons without
+          interfering with the primary reconstruction objective.
+\end{itemize}
+
+\subsection{Neural Voting for Narration}
+
+Rather than hard-coding feature semantics, the narration system uses a data-
+driven \textit{neural voting} approach. The current latent vector
+$\mathbf{z}_t$ is projected onto pre-computed correlation vectors, producing
+a real-valued vote for each action/state dimension. This allows the narration
+to reflect the actual signal in the current frame rather than static labels.
+
+\subsection{Dual-View Point Cloud}
+
+For applicable environments (Robosuite), two point clouds from different
+cameras are processed independently by two PointNet encoders and their
+outputs concatenated. The front-view X-Z projection in the visualisation
+serves as a second "synthetic view" derived from the same point cloud data,
+rather than requiring a second physical camera.
+
+% =============================================================================
+\section{Extending to New Tasks}
+% =============================================================================
+
+To run the full pipeline on a new MetaWorld task:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Generate demos:} Change \texttt{--task} to any MetaWorld v3
+          task name (e.g.\ \texttt{push-v3}, \texttt{reach-v3}).
+    \item \textbf{Convert:} Use \texttt{config/metaworld.yaml} — it works for
+          all MetaWorld tasks.
+    \item \textbf{Train:} Copy
+          \texttt{IPT\_3d/policy/config/metaworld\_door\_open\_v3.yaml},
+          update \texttt{paths}, \texttt{task\_name}, \texttt{exp\_name},
+          and the \texttt{env\_runner.task\_name} field.
+    \item \textbf{SAE \& Visualise:} Use \texttt{--env-type metaworld} for all
+          analysis and visualisation commands.
+\end{enumerate}
+
+For a new environment family, add a new config block to
+\texttt{env\_config.py} following the pattern of \texttt{\_METAWORLD\_CONFIG}.
+
+% =============================================================================
+\section{Troubleshooting}
+% =============================================================================
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Error} & \textbf{Fix} \\
+\midrule
+\texttt{ModuleNotFoundError: flow\_policy\_3d}
+    & Ensure \texttt{IPT\_3d/policy} is on \texttt{sys.path}. \\
+\texttt{ZeroDivisionError} in \texttt{train\_sae.py}
+    & Dataset too small for batch size; set \texttt{drop\_last=False} and
+      add a guard for empty batches. \\
+\texttt{NameError: get\_env\_config}
+    & Activate the \texttt{ipt} conda env and run from the repo root. \\
+Black/sparse point cloud in video
+    & Pass \texttt{--hdf5} to show RGB images from the original demos. \\
+CUDA out of memory
+    & Reduce \texttt{--batch-size} in training, or use
+      \texttt{--device cpu} for SAE training. \\
+Dead neurons $> 5\%$
+    & Increase \texttt{--sae-epochs} or lower \texttt{--k}. \\
+\bottomrule
+\end{tabularx}
+\caption{Common errors and fixes.}
+\end{table}
+
+% =============================================================================
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{elhage2022superposition}
+    N. Elhage \emph{et al.}
+    \textit{Toy Models of Superposition}.
+    Transformer Circuits Thread, 2022.
+
+\bibitem{bricken2023monosemanticity}
+    T. Bricken \emph{et al.}
+    \textit{Towards Monosemanticity: Decomposing Language Models With
+    Dictionary Learning}.
+    Transformer Circuits Thread, 2023.
+
+\bibitem{lipman2022flow}
+    Y. Lipman \emph{et al.}
+    \textit{Flow Matching for Generative Modeling}.
+    ICLR, 2023.
+
+\bibitem{qi2017pointnet}
+    C. R. Qi \emph{et al.}
+    \textit{PointNet: Deep Learning on Point Sets for 3D Classification
+    and Segmentation}.
+    CVPR, 2017.
+
+\bibitem{yu2020metaworld}
+    T. Yu \emph{et al.}
+    \textit{Meta-World: A Benchmark and Evaluation for Multi-Task and
+    Meta Reinforcement Learning}.
+    CoRL, 2020.
+\end{thebibliography}
+
+\end{document}

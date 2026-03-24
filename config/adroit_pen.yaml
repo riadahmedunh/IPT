@@ -1,0 +1,37 @@
+# ============================================================
+# Adroit Hand – Pen task
+# HDF5 produced by: IPT_3d/env/adroit/generate_adroit_demos.py
+#
+# Usage:
+#   python create_zarr.py \
+#       --config config/adroit_pen.yaml \
+#       --hdf5   IPT_3d/env/adroit/demos/adroit_pen/adroit_pen_vil_camera_100demos.hdf5 \
+#       --output zarr/adroit_pen.zarr
+# ============================================================
+
+task:
+  name: adroit_pen
+  description: "Adroit Hand – reorient a pen to match a target pose"
+
+hdf5:
+  episode_group: data
+  episode_prefix: episode
+
+  observations:
+    # ── Robot state only (concatenated → agent_pos in zarr) ─
+    agent_pos:
+      - path: obs/hand_joints
+        shape: [24]       # 24 DOF ShadowHand joint angles
+
+    point_clouds:
+      - name: point_cloud
+        type: precomputed
+        path: obs/vil_camera/pointcloud   # camera: vil_camera
+        shape: [8192, 6]
+
+  action:
+    path: action
+    shape: [24]           # pen-v0 action dimension
+
+output:
+  num_points: 8192

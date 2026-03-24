@@ -1,0 +1,175 @@
+# ===========================================================================
+# IPT — Interpretable Policy Thinking
+# .gitignore
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# Python build artifacts
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.spec
+
+# ---------------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+/env/
+.conda/
+
+# ---------------------------------------------------------------------------
+# Jupyter
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# ---------------------------------------------------------------------------
+# Datasets — HDF5 demo files  (regenerate with generate_*_demos scripts)
+# ---------------------------------------------------------------------------
+*.hdf5
+*.h5
+
+# ---------------------------------------------------------------------------
+# Datasets — Zarr stores  (regenerate with create_zarr.py)
+# ---------------------------------------------------------------------------
+zarr/
+*.zarr/
+
+# ---------------------------------------------------------------------------
+# Model weights & checkpoints  (regenerate by training)
+# ---------------------------------------------------------------------------
+outputs/
+*.ckpt
+*.pt
+*.pth
+*.pkl
+*.bin
+*.safetensors
+
+# ---------------------------------------------------------------------------
+# SAE analysis outputs — large binaries  (regenerate with run_thinking_pipeline.sh)
+# ---------------------------------------------------------------------------
+analysis/*/activations.npy
+analysis/*/activations.meta.json
+analysis/*/demo_corr_matrices.npz
+analysis/*/sae_best.pt
+analysis/*/sae_final.pt
+analysis/*/sae_epoch*.pt
+analysis/*/golden_pattern.npz
+analysis/*/training_history.json
+# Keep tracked: thinking_profile.json, auto_labels.json, neuron_phase_labels.json
+
+# ---------------------------------------------------------------------------
+# Training logs & metric CSVs
+# ---------------------------------------------------------------------------
+outputs/**/loss_logs/
+outputs/**/eval_videos/
+*.csv
+
+# ---------------------------------------------------------------------------
+# Video outputs  (regenerate with visualisation scripts)
+# ---------------------------------------------------------------------------
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# ---------------------------------------------------------------------------
+# Numpy / scipy data arrays
+# ---------------------------------------------------------------------------
+*.npy
+*.npz
+
+# ---------------------------------------------------------------------------
+# Generated images from demo / simulation scripts
+# ---------------------------------------------------------------------------
+IPT_3d/env/adroit/*.png
+IPT_3d/env/adroit/*.mp4
+IPT_3d/env/Metaworld/*.mp4
+
+# ---------------------------------------------------------------------------
+# LaTeX build artifacts (keep .tex sources, ignore compiled output)
+# ---------------------------------------------------------------------------
+docs/*.aux
+docs/*.toc
+docs/*.log
+docs/*.pdf
+docs/*.out
+docs/*.synctex.gz
+
+# ---------------------------------------------------------------------------
+# VRL3 expert checkpoints (large; download separately)
+# ---------------------------------------------------------------------------
+third_party/VRL3/ckpts/
+third_party/VRL3/*.zip
+
+# ---------------------------------------------------------------------------
+# Compiled MuJoCo / Cython artifacts
+# ---------------------------------------------------------------------------
+third_party/mujoco-py-2.1.2.14/mujoco_py/cymj.c
+third_party/mujoco-py-2.1.2.14/mujoco_py/*.so
+third_party/mujoco-py-2.1.2.14/mujoco_py/generated/
+third_party/mujoco-py-2.1.2.14/build/
+
+# ---------------------------------------------------------------------------
+# Third-party build directories & egg-info
+# ---------------------------------------------------------------------------
+third_party/pytorch3d_simplified/build/
+third_party/gym-0.21.0/gym.egg-info/
+third_party/mujoco-py-2.1.2.14/mujoco_py.egg-info/
+third_party/rrl-dependencies/mj_envs/mj_envs.egg-info/
+
+# ---------------------------------------------------------------------------
+# DexArt large assets & generated outputs
+# ---------------------------------------------------------------------------
+IPT_3d/env/dexart-release/build/
+IPT_3d/env/dexart-release/dexart_assets.zip
+IPT_3d/env/dexart-release/assets/misc/ktx/
+IPT_3d/env/dexart-release/assets/rl_checkpoints/
+IPT_3d/env/dexart-release/test_color_depthrgb/
+IPT_3d/env/dexart-release/test_color_pc/
+IPT_3d/env/dexart-release/imgui.ini
+imgui.ini
+
+# ---------------------------------------------------------------------------
+# MetaWorld docs (large GIFs / images not needed for code use)
+# ---------------------------------------------------------------------------
+IPT_3d/env/Metaworld/docs/
+third_party/Metaworld/docs/
+
+# ---------------------------------------------------------------------------
+# Plans / internal development notes
+# ---------------------------------------------------------------------------
+plans/
+
+# ---------------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# Logs & temp files
+# ---------------------------------------------------------------------------
+*.log
+*.tmp
+*.cache
+wandb/
+runs/
+lightning_logs/
+.hydra/
+outputs/.hydra/
